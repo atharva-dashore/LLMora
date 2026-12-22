@@ -1,0 +1,12 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.vercel/
+coverage/
+
+# Personal files that never go to the repository
+ChannelLog.md
+Assignment.pdf
