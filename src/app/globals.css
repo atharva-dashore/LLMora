@@ -1,1 +1,71 @@
 @import "tailwindcss";
+
+@theme {
+  --color-page: #f5f7f6;
+  --color-surface: #ffffff;
+  --color-ink: #13211c;
+  --color-muted: #51605a;
+  --color-line: #d5ddd9;
+  --color-control: #7f8e87;
+  --color-accent: #0b6b4f;
+  --color-accent-strong: #085240;
+  --color-accent-soft: #e3f1eb;
+  --color-error: #a92a1e;
+  --color-notice-soft: #fdf3d8;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.control {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--color-control);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.5rem 0.75rem;
+}
+
+.control[aria-invalid="true"] {
+  border-color: var(--color-error);
+}
+
+.button {
+  min-height: 2.75rem;
+  border: 1px solid var(--color-control);
+  border-radius: 0.5rem;
+  background: var(--color-surface);
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--color-ink);
+}
+
+.button-primary {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.button-primary:hover {
+  border-color: var(--color-accent-strong);
+  background: var(--color-accent-strong);
+}
+
+.panel {
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+}
