@@ -1,8 +1,17 @@
 import { getTier } from "@/catalog/tiers";
-import type { Model, Tier } from "@/catalog/types";
+import type { Model, Task, Tier } from "@/catalog/types";
 import type { LineReport } from "./types";
 
 export const TIER_NAMES: Record<Tier, string> = { 1: "frontier", 2: "strong", 3: "capable" };
+
+export const TASK_NAMES: Record<Task, string> = {
+  chat: "chat",
+  classification: "classification and extraction",
+  summarisation: "summarisation",
+  code: "code generation",
+  rag: "RAG and Q&A",
+  agentic: "agentic, multi-step work",
+};
 
 const percent = (share: number) => `${Math.round(share * 100)}%`;
 
@@ -31,31 +40,34 @@ function compareWithBest(option: Priced, best: Priced): string {
   return `${extra} the best pick at the same quality tier.`;
 }
 
-type Draft = Omit<LineReport, "reason" | "assumptions">;
+type Draft = Omit<LineReport, "reason" | "notes" | "assumptions">;
 
-/** Says what to change and why, plus a warning if the current model is being shut down. */
-export function describeLine(report: Draft, extraSaving: number): string {
+/** Short advice shown under the reason. */
+export function listNotes(report: Draft, extraSaving: number): string[] {
   const { currentModel, action, impact } = report;
-  const lowImpact =
-    impact === "low"
-      ? ` Low impact: this saves about $${extraSaving.toFixed(2)} a month beyond tuning ${currentModel.name}, so it may not repay the work.`
-      : "";
-  const warning =
-    currentModel.retiresOn && action !== "switch"
-      ? ` Note: ${currentModel.name} shuts down on ${currentModel.retiresOn}, so plan a move anyway.`
-      : "";
-  return describeChange(report) + lowImpact + warning;
+  const notes: string[] = [];
+  if (impact === "low") {
+    notes.push(
+      `Low impact: this saves about $${extraSaving.toFixed(2)} a month beyond tuning ${currentModel.name}, so it may not repay the work.`,
+    );
+  }
+  if (action !== "keep") notes.push("Test the new model on your own prompts before you change anything.");
+  if (currentModel.retiresOn && action !== "switch") {
+    notes.push(`${currentModel.name} shuts down on ${currentModel.retiresOn}, so plan a move anyway.`);
+  }
+  return notes;
 }
 
-function describeChange(report: Draft): string {
+/** One sentence on why this is the recommendation. */
+export function describeReason(report: Draft): string {
   const { action, currentModel, recommendedModel, line, levers } = report;
   if (action === "switch") {
     const tier = getTier(recommendedModel.id, line.task);
     const name = tier ? TIER_NAMES[tier] : "suitable";
-    return `Public benchmark scores put ${recommendedModel.name} in our "${name}" group for ${line.task}, which fits your requirement at a lower price than ${currentModel.name}. Test it on your own prompts before switching.`;
+    return `Public benchmark scores put ${recommendedModel.name} in our "${name}" group for ${TASK_NAMES[line.task]}, which fits your requirement at a lower price than ${currentModel.name}.`;
   }
   if (action === "route") {
-    return `Test sending the easiest requests to ${recommendedModel.name} and keep ${currentModel.name} for the rest.`;
+    return `${recommendedModel.name} can take the easiest requests for less, while ${currentModel.name} keeps the harder ones.`;
   }
   const helpful = levers.filter((l) => l.lever !== "downgrade" && l.saving > 0.005);
   if (helpful.length === 0) {
@@ -63,12 +75,12 @@ function describeChange(report: Draft): string {
   }
   const cachingStep =
     currentModel.cache.activation === "automatic"
-      ? "Put the repeated part of the prompt first so its automatic caching can apply."
-      : "Turn on prompt caching.";
+      ? "putting the repeated part of the prompt first lets its automatic caching apply"
+      : "turning on prompt caching lowers the cost of repeated input";
   const steps = helpful.map((l) =>
-    l.lever === "caching" ? cachingStep : "Use batch pricing for work that can wait.",
+    l.lever === "caching" ? cachingStep : "batch pricing is cheaper for work that can wait",
   );
-  return [`Keep ${currentModel.name}.`, ...steps].join(" ");
+  return `${currentModel.name} is still the best fit, and ${steps.join(", and ")}.`;
 }
 
 type HitRates = { model: Model; hitRates: number[] }[];

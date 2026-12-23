@@ -31,6 +31,8 @@ describe("levers are not double-counted", () => {
             );
             const context = `${model.id} ${task} ${quality} already=${already}`;
             const total = report.levers.reduce((sum, l) => sum + l.saving, 0);
+            // The brief asks for a one-sentence reason. Dots inside names such as 5.5 don't count.
+            expect(report.reason.match(/\.(?!\d)/g), context).toHaveLength(1);
             expect(total, context).toBeCloseTo(report.currentCost - report.optimisedCost, 6);
             for (const l of report.levers) expect(l.saving, `${context} ${l.lever}`).toBeGreaterThan(-1e-9);
           }
@@ -74,7 +76,7 @@ describe("model recommendations", () => {
     expect(report.saving).toBeCloseTo(2.6, 6);
     expect(report.impact).toBe("low");
     expect(report.options[0]).toMatchObject({ impact: "low" });
-    expect(report.reason).toContain("Low impact: this saves about $2.60 a month");
+    expect(report.notes[0]).toContain("Low impact: this saves about $2.60 a month");
   });
 
   it("labels a large saving as meaningful and an unchanged model as no impact", () => {
@@ -112,7 +114,7 @@ describe("model recommendations", () => {
   it("warns when a model we keep is being shut down", () => {
     const report = analyzeLine(makeLine({ modelId: "gpt-4o-mini", quality: "frontier" }));
     expect(report.action).toBe("keep");
-    expect(report.reason).toContain("2027-01-14");
+    expect(report.notes.join(" ")).toContain("2027-01-14");
   });
 });
 
@@ -183,6 +185,7 @@ describe("workload totals", () => {
     expect(report.currentMonthly).toBeCloseTo(460 + 800, 6);
     expect(report.annualSaving).toBeCloseTo((report.currentMonthly - report.optimisedMonthly) * 12, 6);
     expect(report.committedCapacitySaving).toBeCloseTo(report.optimisedMonthly * 0.2, 6);
+    expect(report.committedCapacityIfUnchanged).toBeCloseTo(1_260 * 0.2, 6);
   });
 
   it("is honest about efficient setups and flags large savings", () => {

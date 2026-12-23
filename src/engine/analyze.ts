@@ -11,7 +11,7 @@ import {
   WEAKEST_ALLOWED_TIER,
 } from "./assumptions";
 import { assumedHitRates, monthlyCost, STANDARD_RATES, type Plan, type Rates } from "./cost";
-import { describeLine, describeTradeOff, listAssumptions } from "./explain";
+import { describeReason, describeTradeOff, listAssumptions, listNotes } from "./explain";
 import type {
   Impact,
   LeverId,
@@ -207,7 +207,8 @@ export function analyzeLine(line: WorkloadLine, rates: Rates = STANDARD_RATES): 
 
   return {
     ...report,
-    reason: describeLine(report, keepCost - remaining),
+    reason: describeReason(report),
+    notes: listNotes(report, keepCost - remaining),
     assumptions: listAssumptions(report, easyShareOf(line), hitRates),
   };
 }
@@ -252,5 +253,6 @@ export function analyzeWorkload(
     scenarios: sumScenarios(lines),
     band: savingsBand(monthlySaving),
     committedCapacitySaving: optimisedMonthly * COMMITTED_DISCOUNT,
+    committedCapacityIfUnchanged: currentMonthly * COMMITTED_DISCOUNT,
   };
 }

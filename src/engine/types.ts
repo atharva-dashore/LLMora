@@ -70,7 +70,10 @@ export interface LineReport {
   impact: Impact;
   /** Empty when no other rate or caching outcome changes this line. */
   scenarios: Scenario[];
+  /** One sentence: why this is the recommendation. */
   reason: string;
+  /** Things to know before acting: low impact, testing advice, a model being shut down. */
+  notes: string[];
   /** Plain-English estimates behind this line, to be shown next to the savings. */
   assumptions: string[];
   /** For "must stay frontier" lines: an idea to test, never counted in the savings. */
@@ -91,4 +94,6 @@ export interface WorkloadReport {
   band: SavingsBand;
   /** Meterline's assumed 20% off what remains. Shown separately, never in the headline. */
   committedCapacitySaving: number;
+  /** The same 20% off today's bill, if the team keeps its current models and changes nothing else. */
+  committedCapacityIfUnchanged: number;
 }
