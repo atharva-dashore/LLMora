@@ -6,6 +6,7 @@ import type { WorkloadReport } from "@/engine/types";
 import { blankLine, EXAMPLE_DRAFT, isBlank, parseDraft, type DraftErrors, type DraftLine } from "@/workload/draft";
 import { MAX_LINES } from "@/workload/schema";
 import { saveDraft, useDraft } from "@/workload/store";
+import { IntakeBox } from "./IntakeBox";
 import { LineEditor } from "./LineEditor";
 import { Results } from "./Results";
 
@@ -17,13 +18,15 @@ interface Calculated {
   from: DraftLine[];
 }
 
-export function Calculator() {
+export function Calculator({ intakeOn }: { intakeOn: boolean }) {
   const draft = useDraft();
   const blank = isBlank(draft);
   const [errors, setErrors] = useState<DraftErrors>({});
   const [calculated, setCalculated] = useState<Calculated | null>(null);
   const form = useRef<HTMLFormElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
+  const formHeading = useRef<HTMLHeadingElement>(null);
+  const [reviewNote, setReviewNote] = useState("");
 
   useEffect(() => {
     if (calculated) resultsHeading.current?.focus();
@@ -39,6 +42,22 @@ export function Calculator() {
     saveDraft(next);
     setErrors({});
     setCalculated(null);
+    setReviewNote("");
+  };
+
+  /** Adds the AI's reading to the form. Nothing is calculated until the visitor has checked it. */
+  const reviewLines = (lines: DraftLine[]) => {
+    const added = lines.map((line) => ({ ...line, id: crypto.randomUUID() }));
+    const kept = blank ? [] : draft;
+    const next = [...kept, ...added].slice(0, MAX_LINES);
+    const skipped = kept.length + added.length - next.length;
+    replaceDraft(next);
+    const count = next.length - kept.length;
+    setReviewNote(
+      `We added ${count} ${count === 1 ? "workload" : "workloads"}. Check every value, fill in anything marked Missing, and correct anything marked Guessed. Then select Calculate savings.` +
+        (skipped > 0 ? ` ${skipped} did not fit, because the form holds ${MAX_LINES}.` : ""),
+    );
+    formHeading.current?.focus();
   };
 
   const calculate = () => {
@@ -53,6 +72,7 @@ export function Calculator() {
 
   return (
     <>
+      <IntakeBox enabled={intakeOn} onLines={reviewLines} />
       <form
         ref={form}
         noValidate
@@ -63,7 +83,7 @@ export function Calculator() {
         }}
       >
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-bold">
+          <h2 ref={formHeading} tabIndex={-1} className="text-2xl font-bold outline-none">
             Your workloads
           </h2>
           {/* One button, so the example can never overwrite something the visitor typed. */}
@@ -75,6 +95,10 @@ export function Calculator() {
             {blank ? "Fill in an example" : "Clear form"}
           </button>
         </div>
+
+        <p role="status" className={reviewNote ? "mb-4 rounded-lg bg-notice-soft p-3 font-medium" : "sr-only"}>
+          {reviewNote}
+        </p>
 
         <div className="space-y-5">
           {draft.map((line, index) => (

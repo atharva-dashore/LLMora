@@ -20,15 +20,4 @@ create table leads (
   unique (report_id, email, kind)
 );
 
--- Spend is reserved before each LLM call, so parallel requests cannot pass the daily cap.
-create table llm_spend (
-  day           date primary key,
-  reserved_usd  numeric(10, 6) not null default 0
-);
-
-create table rate_limits (
-  key           text not null,             -- salted hash of the IP plus the endpoint name
-  window_start  timestamptz not null,
-  hits          integer not null default 1,
-  primary key (key, window_start)
-);
+-- The spend and rate-limit tables moved to db/intake.sql, which is approved separately.

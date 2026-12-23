@@ -1,6 +1,10 @@
+import { connection } from "next/server";
 import { Calculator } from "@/components/Calculator";
+import { isIntakeOn } from "@/intake/server";
 
-export default function HomePage() {
+export default async function HomePage() {
+  // Read the AI switch on each visit, so turning it off needs no rebuild.
+  await connection();
   return (
     <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
       <p className="text-lg font-bold">LLMora</p>
@@ -10,7 +14,7 @@ export default function HomePage() {
       <p className="mt-3 max-w-2xl text-lg text-muted">
         Describe each way you use an LLM. You&apos;ll see what it costs today, what would cost less, and why. No login or email needed.
       </p>
-      <Calculator />
+      <Calculator intakeOn={isIntakeOn()} />
     </main>
   );
 }

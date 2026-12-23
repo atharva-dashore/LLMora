@@ -7,6 +7,9 @@ next-env.d.ts
 .vercel/
 coverage/
 
+# Written by `next dev`. It holds only Next.js's own notes for AI tools.
+AGENTS.md
+
 # Personal files that never go to the repository
 ChannelLog.md
 Assignment.pdf
