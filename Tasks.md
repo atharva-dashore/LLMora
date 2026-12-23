@@ -1,6 +1,7 @@
 # Tasks
 
 ## Completed
+
 - [x] Project setup: Next.js, TypeScript, Tailwind, ESLint, Vitest
 - [x] CI workflow file
 - [x] Prices and cache/batch rules from official pages
@@ -16,34 +17,47 @@
 - [x] Review of the proposed database schema (findings in ARCHITECTURE.md)
 - [x] Generated PRICING_SOURCES.md and MODEL_TIERS.md
 
-## In progress
+- [x] Workload form that survives a reload
+- [x] Basic results view: headline numbers, savings chart, reasons, model comparison, impact labels, scenarios and assumptions
+
+- [x] AI intake: schema validation, guessed values marked, review step and manual fallback
+- [x] Rate limits, length limit and $3 daily spend cap
+- [x] 3 tests on LLM output, 29 intake tests in total
+- [x] PROMPTS.md
+- [x] Atharva: OpenRouter key and Neon database URL in `.env.local`
+- [x] Two intake tables created, and the intake tested with a live model
+- [x] Second Meterline comparison: 20% off if the user keeps their current models
 - [x] Atharva: spot-check prices (six base prices match)
+- [x] Day 2 hours in BUILD_LOG.md
+- [x] Atharva: approve Day 2 commits and push
+- [x] Day 2 files checked against the assignment
+
+## In progress
+
+- [ ] Atharva: before the deploy, add $5 of OpenRouter credit and lower the key limit from $50. Leave `AI_MODELS` empty on the server
 - [ ] First deploy: postponed from Day 1 by Atharva (needs Vercel)
 
 ## Pending
-### Day 2
-- [ ] Workload form that survives a reload
-- [ ] Basic results view, including impact labels, scenarios and assumptions
-- [ ] AI intake with schema validation, review step and manual fallback
-- [ ] Rate limits, length limit and daily spend cap (spend cap needs the database)
-- [ ] At least 2 tests on LLM output
-- [ ] PROMPTS.md
-- [ ] Check the routing shares against published research
 
 ### Day 3
+
+- [ ] Check the routing shares against published research (moved from Day 2)
 - [ ] Fix the privacy, consent, access-control and deletion gaps listed in ARCHITECTURE.md. The schema must not be applied before this
 - [ ] Saved reports and public pages without personal data
 - [ ] Preview image and X card tags
 - [ ] Lead form and email (needs a domain to reach other people)
-- [ ] Full results page with chart, top-three comparison and Meterline offer
+- [ ] Finish the results page: visual polish, "tell me when prices drop" signup under $50 a month, and a Meterline call button over $1,000
 
 ### Day 4
+
 - [ ] Landing page and LANDING_COPY.md
+- [ ] ARCHITECTURE.md: what to change for 10,000 reports a day
 - [ ] Mobile, accessibility, Lighthouse and security checks
 - [ ] GTM.md, UNIT_ECONOMICS.md, METRICS.md
 - [ ] Design.md
 
 ### Days 5 and 6
+
 - [ ] Screenshots and demo video
 - [ ] CUSTOMER_CONVERSATIONS.md and RETRO.md (Atharva)
 - [ ] Final checks and submission

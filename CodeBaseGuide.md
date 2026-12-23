@@ -5,16 +5,24 @@
 2. `src/engine/types.ts`: what goes into the engine and what comes out
 3. `src/engine/cost.ts`: the price of one line under one plan
 4. `src/engine/analyze.ts`: how a recommendation is chosen
+5. `src/workload/draft.ts`: how form text becomes engine input
+6. `src/components/Calculator.tsx`: how the page fits together
+7. `src/intake/service.ts`: the steps of the AI intake
 
 ## Folders
 | Path | Purpose |
 |---|---|
 | `src/catalog/` | Facts: models, prices, cache rules, benchmark scores, tier rules |
 | `src/engine/` | Math and recommendations. No network or database |
-| `src/app/` | Pages. Only a placeholder so far |
-| `scripts/` | Generates the pricing and tier docs |
-| `tests/` | Mirrors `catalog` and `engine` |
-| `db/schema.sql` | Proposed database tables, not applied |
+| `src/workload/` | Form data: schema, text parsing, saving in the browser |
+| `src/intake/` | AI intake: prompt, schema, limits, redaction, LLM call |
+| `src/components/` | The form and the results |
+| `src/lib/` | Small shared helpers, such as money formatting |
+| `src/app/` | Pages, shared styles and the `/api/intake` endpoint |
+| `scripts/` | Generates docs, and creates the intake tables |
+| `tests/` | Mirrors `catalog`, `engine`, `workload` and `intake` |
+| `db/schema.sql` | Proposed tables for reports and leads, not applied |
+| `db/intake.sql` | Approved tables for the spend cap and rate limits |
 | `.github/workflows/ci.yml` | Lint, type-check and tests on every push to `main` |
 
 ## The main idea
@@ -24,4 +32,5 @@ A **plan** is one way to run a workload line: which models, caching on or off, b
 - **Update a price:** edit `src/catalog/models.ts` and `PRICES_CHECKED_ON` in `providers.ts`, then run `npm run docs:generate`.
 - **Add a model:** add it to `models.ts` and its scores to `benchmarks.ts`, then run `npm run docs:generate`.
 - **Add an announced price change:** set `cache.upcoming` on the model's cache rules. The engine shows it as a scenario until its date, then uses it.
+- **Change the prompt or its schema:** edit `src/intake/prompt.ts` or `extraction.ts`, then run `npm run docs:generate`.
 - **Change an assumption:** edit `src/engine/assumptions.ts`, then update `Pipelines.md`.

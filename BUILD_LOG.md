@@ -2,14 +2,29 @@
 
 ## Day 1 — 2026-12-22
 **Hours worked:** 3
-**Shipped today:** Project setup with lint, type-check, tests and a CI workflow. Catalog of 27 models from 7 providers with prices from official pages. Quality tiers calculated from published benchmarks. Cost engine with downgrade, routing, caching, batch and the separate Meterline discount. 40 passing tests. Proposed database schema, reviewed but not applied. After a review by Atharva: small savings are labelled instead of hidden, DeepSeek peak and off-peak rates are shown separately, Gemini caching follows the rules in force on the report date, and the assumed cache hit rate is configurable, disclosed and shown as scenarios.
+**Shipped today:** Project setup with lint, type-check, tests and a CI workflow. Catalog of 27 models from 7 providers with prices from official pages. Quality tiers calculated from published benchmarks. Cost engine with downgrade, routing, caching, batch and the separate Meterline discount. 40 passing tests. Proposed database schema, reviewed but not applied. After a review: small savings are labelled instead of hidden, DeepSeek peak and off-peak rates are shown separately, Gemini caching follows the rules in force on the report date, and the assumed cache hit rate is configurable, disclosed and shown as scenarios.
 **Learned:** Llama no longer has a public per-token price on Groq or Together, so other open-weight models represent that group. OpenAI shuts down GPT-4o and GPT-4.1 on 2027-01-14. Gemini 4 starts charging for cache writes on 2027-01-12.
 **Stuck on:** The first tier rules marked some models down twice; fixed by changing the order of the rules. The first Gemini version charged for cache writes too early, and also in batch jobs, where Google keeps them free. The LMArena leaderboard blocks automated access, so tiers rest on Artificial Analysis.
 **Tomorrow:** Workload form, basic results view, AI intake with validation and fallback, rate limits and spend cap.
 
-Assumptions made today:
+Assumptions made on Day 1:
 - The first deploy is postponed to a later day.
 - DeepSeek's main figures use its off-peak rate, with peak hours as a separate scenario.
 - Gemini 4 caching uses today's rules, with the January 2027 change as a separate scenario.
 - DeepSeek sells only two models, so it has no mid-tier entry.
 - Cache lifetimes or minimums that providers don't publish use cautious values, listed in PRICING_SOURCES.md.
+
+## Day 2 — 2026-12-23
+**Hours worked:** 3
+**Shipped today:** Workload form with several lines, clear errors and saving in the browser. Results view with headline numbers, a savings chart, a one-sentence reason and up to three model options per workload. AI intake that turns a description into form fields, marks guessed values and falls back to the form. Rate limits, a $3 daily spend cap and PROMPTS.md. A second Meterline comparison for teams that keep their current models. 75 passing tests. The intake was tested with a live model and the hosted database. The form and results were started late on 22 December.
+**Learned:** Once a workload moves to a small model, little is left for Meterline's 20% discount to act on. Some providers listed as zero-retention can still keep text for safety review.
+**Stuck on:** Fixing one prompt rule broke another, which only showed up when the same descriptions were run again. The first backup model was too slow for our time limit. The table setup script failed on its first real run and was fixed.
+**Tomorrow:** Saved reports and share page, preview image, lead form and email, after fixing the privacy gaps in the database schema.
+
+Assumptions made on Day 2:
+- A month has 30 days, so a nightly job runs 30 times.
+- "A nightly job that tags 200k tickets" means 200k each night. It is marked as guessed.
+- Lengths described only in words use fixed estimates, listed in Pipelines.md.
+- If a description names one model, its other jobs use the same one. This is marked as guessed.
+- The daily spend cap is $3, to stay clearly under the $5 limit.
+- A free model is tried first during development. Paid credit is added before the deploy.

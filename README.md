@@ -2,15 +2,15 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (Day 1):** the cost engine, model catalog and tests work. The user interface, AI intake, reports and email are not built yet.
+> **Status (end of Day 2):** the workload form, cost engine and results view work. The AI intake works with a live model. Saved reports and email are not built yet.
 
 - **Live URL:** not deployed yet
 - **Demo video:** not recorded yet
-- **Screenshots:** to be added when the interface exists
+- **Screenshots:** to be added when the design is final
 
 ## Quick start
 
-Requires Node.js 22 or newer. No environment variables are needed yet.
+Requires Node.js 22 or newer. The app runs without any environment variables; only the AI intake is off.
 
 ```bash
 git clone https://github.com/atharva-dashore/LLMora.git
@@ -20,16 +20,29 @@ npm run dev            # http://localhost:3000
 npm test               # all automated tests
 npm run lint
 npm run typecheck
-npm run docs:generate  # rebuild PRICING_SOURCES.md and MODEL_TIERS.md from the catalog
+npm run docs:generate  # rebuild PRICING_SOURCES.md, MODEL_TIERS.md and the generated parts of PROMPTS.md
 ```
+
+### Turn on the AI intake
+1. Copy `.env.example` to `.env.local`. Git ignores this file.
+2. Fill in the values:
+
+| Variable | Purpose |
+|---|---|
+| `OPENROUTER_API_KEY` | Calls the LLM. Give the key a low credit limit |
+| `DATABASE_URL` | Neon Postgres, for the daily spend cap and rate limits |
+| `RATE_LIMIT_SECRET` | Any long random text, used to hash IP addresses |
+| `AI_MODELS` | Optional list of models to try in order. Empty means the paid defaults |
+| `AI_INTAKE` | Set to `off` to turn the intake off |
+
+3. Run `npm run db:setup` once to create the two tables the limits need.
 
 Deployment steps will be added with the first deploy.
 
 ## Decisions
 
-1. **Tiers come from a formula, not opinion.** Published scores go through fixed rules. This is less flexible than hand-placing models, but anyone can check it.
-2. **Choose the model first, then caching, then batch.** The model sets the cache and batch prices, so any other order would count savings that disappear after a switch.
-3. **Rank by final cost, not list price.** A model with a higher list price can be cheaper once its caching and batch discounts apply.
-4. **Estimate cache hits from traffic.** We could have assumed every repeated prompt is cached. That would overstate savings for small apps, whose cache often expires between requests.
-5. **Label small savings, don't hide them.** The user decides whether a few dollars is worth the work. The cost is a longer report.
-6. **Generate the pricing and tier docs from code.** It adds a small script, but the docs can't disagree with the numbers the engine uses. A test enforces it.
+1. **Tiers come from a formula, not opinion.** Published scores go through fixed rules. This is less flexible than placing models by hand, but anyone can check it.
+2. **Choose the model first, then caching, then batch.** The model sets the cache and batch prices, so any other order would count savings that disappear after a switch. The cost is that caching and batch look small in the chart.
+3. **Estimate cache hits from traffic.** Assuming every repeated prompt is cached would show bigger savings, but overstate them for small apps, whose cache often expires between requests.
+4. **Label small savings, don't hide them.** The user decides whether a few dollars is worth the work. The cost is a longer report.
+5. **The LLM reads and code calculates.** Guessed values are marked, and an unknown volume stays empty instead of being made up. The user has more to check, but no number comes from an unseen guess.

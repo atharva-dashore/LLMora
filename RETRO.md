@@ -13,3 +13,7 @@
 - Day 1: Claude Code first applied Gemini's January 2027 write charge early, and to batch jobs, which Google exempts. Atharva's review asked for a recheck against Google's docs, which exposed it.
 - Day 1: decision reversed after review. The engine hid savings under 10% or $20 a month; it now shows them with a low-impact label.
 - Day 1: an early routing test accepted either outcome, so it proved little. It was replaced with a strict one.
+- Day 2: "between 20k and 30k chats a month" broke the first prompt. It returned 20,000 with no mark. The fix took two tries (see PROMPTS.md).
+- Day 2: Claude Code fixed the prompt rule for repeated text and broke the rule for prompt length. Running the same descriptions again exposed it.
+- Day 2: Claude Code's table setup script passed type-check but crashed on its first real run.
+- Day 2: the backup model changed from Mistral 5 Flash to GLM-5.3 Flash after live calls took 15 and 24 seconds.

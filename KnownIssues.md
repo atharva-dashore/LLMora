@@ -12,7 +12,20 @@
 - **Easy-request shares for routing are our own estimates.** They need checking against published research.
 - **Tiers rest on one benchmark source.** Models near a threshold could move one tier.
 
+## AI intake
+- **The OpenRouter account needs credits before deployment.** It has none and runs on a small free allowance. Several calls at once returned error 402. Visitors then see the fallback message.
+- **Live testing is small:** 15 descriptions, most run once or twice with the final prompt.
+- **Weekday jobs are counted for 30 days a month**, so "120 each weekday" becomes 3,600. It is marked as guessed.
+- **Agent steps are not multiplied.** "120 tasks, 15 steps each" counts as 120 requests.
+- **Redaction catches patterns, not names.** The form asks visitors to leave names out.
+- **Guess marking has limits.** A number that is in the description but was put in the wrong field is not marked. The visitor is asked to check every value.
+- **"A nightly job that tags 200k tickets" is ambiguous.** It could mean 200k each night or in total. We read it as each night and mark it as guessed.
+- People sharing one IP address share the five tries an hour.
+
 ## Product gaps
+- **Meterline's offer looks small next to the other savings.** It is 20% of what is left after every other lever, so $8,000 a month cut to $87 leaves only about $17 for Meterline. The results now also show 20% off today's bill for teams that change nothing. This still matters for UNIT_ECONOMICS.md.
+- The price-drop signup and the Meterline call button are not built yet. They need the database and email.
+- Some lines have fewer than three model options, because fewer than three meet the quality need for less. The page says so.
 - Routing rarely wins today, because small models are now so cheap that switching everything usually saves more. Its bar in the chart will often be zero.
 - A user on a model that is shutting down gets no replacement suggestion if no candidate is cheaper, only a warning.
 - The yearly saving is the monthly saving times 12. It does not blend in price changes announced for later in the year; the scenario shows those.

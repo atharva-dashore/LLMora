@@ -8,10 +8,38 @@ src/catalog/providers.ts ─ batch discounts ──┤
 src/catalog/benchmarks.ts → tiers.ts ────────┤
 src/engine/assumptions.ts ───────────────────┤
                                              ▼
-workload → analyze.ts → cost.ts → explain.ts → report
+form text → workload/draft.ts → workload/schema.ts → workload
+workload → analyze.ts → cost.ts → explain.ts → report → components/Results.tsx
 
 catalog → scripts/docs.ts → PRICING_SOURCES.md, MODEL_TIERS.md
 ```
+
+## Intake pipeline (optional)
+1. `IntakeBox.tsx` sends the description to `/api/intake`.
+2. `intake/service.ts` checks, in this order: AI on, length, tries this hour, spend today. Private details are removed before the spend check.
+3. `openrouter.ts` asks the LLM for JSON in a fixed shape. `extraction.ts` rejects anything else.
+4. `toDraft.ts` turns the reply into form fields. It does all the math and lists each guessed value in `inferred`.
+5. The page adds the lines to the form and marks each guess. Editing a field removes its mark. **Nothing is calculated until the visitor selects Calculate savings.**
+6. On any failure the visitor sees why, and the form below still works.
+
+A value is marked as guessed when the LLM says so, when it came from an estimate, or when its number or model name is not in the description. An unknown model or request volume stays empty.
+
+| Estimate (`toDraft.ts`) | Value |
+|---|---|
+| Short, medium, long prompt | 500, 1,500, 4,000 tokens |
+| Short, medium, long reply | 50, 300, 1,000 tokens |
+| Share described as none, some, most, all | 0%, 30%, 70%, 100% |
+| Month | 30 days |
+| Length not mentioned | A typical size for the task |
+
+These sizes are our own estimates, which is why they are always marked.
+
+## Form pipeline
+1. `Calculator.tsx` reads the draft from `workload/store.ts`, which saves every change in the browser.
+2. The draft keeps numbers as typed, so half-finished input survives a reload.
+3. **Calculate savings** runs `parseDraft`: "40k" becomes 40000 and "60" percent becomes 0.6. The schema then checks each line.
+4. If anything is wrong, each field shows its error and the first one gets focus.
+5. If all is valid, `analyzeWorkload` runs with today's date and the results appear. Later edits mark them as out of date.
 
 ## Report pipeline (`analyzeWorkload`)
 For each workload line:
@@ -22,7 +50,7 @@ For each workload line:
 5. Label the change **low impact** if it saves less than $20 a month or less than 10%. Small savings are labelled, never hidden.
 6. Measure each lever in order, and keep up to three options to compare.
 7. Reprice the same recommendation under other published rates (see Scenarios).
-8. List the assumptions behind the line, so they can be shown next to the savings.
+8. Write a one-sentence reason, short notes (low impact, test first, shutdown date) and the assumptions behind the line.
 
 Then add the lines together.
 
@@ -34,8 +62,7 @@ Prices are USD per 1M tokens.
 - **Cached prefix price** = hit rate × read price + (1 − hit rate) × write price
 - **Batch** = live share at normal cost + waiting share at the discounted cost
 - **Routing** = easy share on the small model + the rest on the current model
-- **Meterline** = 20% of the remaining cost, shown separately
-
+- **Meterline** = 20% of the remaining cost, shown separately. Beside it: 20% of today's cost, if the user changes nothing. The two are alternatives and are never added together
 - **Gemini 4 caching** = the last 2,050 input tokens are never cached. From 2027-01-12, all uncached live input is billed at 1.25x; batch writes stay free
 
 Where a provider sells two cache lifetimes, the engine uses the cheaper one. Caching and batch are applied only when they lower the cost.
