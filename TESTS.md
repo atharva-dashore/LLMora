@@ -92,3 +92,30 @@ No test calls a real LLM.
 - The endpoint says when the AI is not set up
 - The AI stays off without a database
 - The endpoint rejects bodies that are not JSON
+
+## tests/server/storage.test.ts (10 tests)
+These run on a Postgres inside the test, through the website's limited account.
+- A saved report comes back with the same numbers under a random id
+- Names typed by a visitor are never stored in a report
+- Only a valid workload of 1 to 10 lines is accepted
+- Unknown or malformed ids return nothing
+- Consent is recorded only when it was given
+- A lead is saved once per report, email and request
+- Leads are deleted after 12 months, or one at a time through a delete link
+- A changed or guessed delete link does nothing
+- The website's account can't read emails or companies, or change reports
+- A daily limit counts across the whole day
+
+## tests/server/lead.test.ts (11 tests)
+No test sends a real email.
+- Details are cleaned, saved, and the report is sent
+- A call request counts as permission to be contacted
+- Bad input is rejected before the database is used
+- Rate limits, unknown reports and a missing database are handled
+- A lead is kept when its email can't be sent, and the visitor is told
+- A repeated request sends no second email
+- The email has the savings, the report link and the delete link
+- The email promises no savings when there are few
+- A small cost is never shown as free
+- A refusal from the email service counts as a failure
+- Links are built from settings, never from the request

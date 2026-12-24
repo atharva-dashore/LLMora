@@ -1,4 +1,4 @@
-import type { Ref } from "react";
+import type { ReactNode, Ref } from "react";
 import { PRICES_CHECKED_ON } from "@/catalog/providers";
 import { LOW_IMPACT_SHARE } from "@/engine/assumptions";
 import type { WorkloadReport } from "@/engine/types";
@@ -7,13 +7,13 @@ import { LeverChart } from "./LeverChart";
 import { LineResult } from "./LineResult";
 import { ScenarioTable } from "./ScenarioTable";
 
-function Verdict({ report }: { report: WorkloadReport }) {
+function Verdict({ report, onTalk }: { report: WorkloadReport; onTalk?: () => void }) {
   const { band, monthlySaving, committedCapacitySaving, committedCapacityIfUnchanged, currentMonthly, optimisedMonthly } = report;
   if (band === "low") {
     const efficient = monthlySaving < report.currentMonthly * LOW_IMPACT_SHARE;
     return (
       <p className="panel p-4 text-lg sm:p-6">
-        <strong>{efficient ? "Your setup is already efficient." : "There isn't much money to save here."}</strong>{" "}
+        <strong>{efficient ? "This setup is already efficient." : "There isn't much money to save here."}</strong>{" "}
         {monthlySaving < 0.005
           ? "We found nothing worth changing."
           : `The most we found is ${formatUsd(monthlySaving)} a month, which may not be worth the work.`}
@@ -51,6 +51,11 @@ function Verdict({ report }: { report: WorkloadReport }) {
           ? `Our recommended changes save more on their own: ${formatUsd(monthlySaving)} a month.`
           : `Our recommended changes save ${formatUsd(monthlySaving)} a month on their own.`}
       </p>
+      {prominent && onTalk && (
+        <button type="button" className="button mt-4 text-ink" onClick={onTalk}>
+          Talk to Meterline
+        </button>
+      )}
     </section>
   );
 }
@@ -59,20 +64,35 @@ const REPO = "https://github.com/atharva-dashore/LLMora/blob/main";
 
 interface ResultsProps {
   report: WorkloadReport;
-  outdated: boolean;
-  headingRef: Ref<HTMLHeadingElement>;
+  heading: string;
+  /** Older saved reports keep the date their prices were checked. */
+  pricesCheckedOn?: string;
+  outdated?: boolean;
+  headingRef?: Ref<HTMLHeadingElement>;
+  /** Called by "Talk to Meterline". The button is hidden without it. */
+  onTalk?: () => void;
+  /** Shown after the results, such as the save form. */
+  children?: ReactNode;
 }
 
-export function Results({ report, outdated, headingRef }: ResultsProps) {
+export function Results({
+  report,
+  heading,
+  pricesCheckedOn = PRICES_CHECKED_ON,
+  outdated = false,
+  headingRef,
+  onTalk,
+  children,
+}: ResultsProps) {
   const headline = [
-    { label: "You spend now", value: report.currentMonthly, unit: "a month" },
-    { label: "You could spend", value: report.optimisedMonthly, unit: "a month" },
-    { label: "You'd save", value: report.annualSaving, unit: "a year" },
+    { label: "Spend now", value: report.currentMonthly, unit: "a month" },
+    { label: "Possible spend", value: report.optimisedMonthly, unit: "a month" },
+    { label: "Saving", value: report.annualSaving, unit: "a year" },
   ];
   return (
     <section className="mt-12 space-y-6" aria-labelledby="results-heading">
       <h2 id="results-heading" ref={headingRef} tabIndex={-1} className="scroll-mt-4 text-2xl font-bold outline-none">
-        Your results
+        {heading}
       </h2>
       <p role="status" className={outdated ? "rounded-lg bg-notice-soft p-3 font-medium" : "sr-only"}>
         {outdated && "You changed the form. Select Calculate savings to update these results."}
@@ -89,7 +109,7 @@ export function Results({ report, outdated, headingRef }: ResultsProps) {
         ))}
       </dl>
 
-      <Verdict report={report} />
+      <Verdict report={report} onTalk={onTalk} />
       <LeverChart levers={report.levers} />
 
       <div className="space-y-5">
@@ -105,8 +125,9 @@ export function Results({ report, outdated, headingRef }: ResultsProps) {
           <ScenarioTable scenarios={report.scenarios} />
         </section>
       )}
+      {children}
       <p className="text-sm text-muted">
-        These are estimates based on list prices checked on {PRICES_CHECKED_ON}. The yearly figure is the monthly saving times 12. See every{" "}
+        These are estimates based on list prices checked on {pricesCheckedOn}. The yearly figure is the monthly saving times 12. See every{" "}
         <a className="underline" href={`${REPO}/PRICING_SOURCES.md`}>price source</a> and{" "}
         <a className="underline" href={`${REPO}/MODEL_TIERS.md`}>how models are grouped by quality</a>.
       </p>

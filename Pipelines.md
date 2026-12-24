@@ -54,6 +54,16 @@ For each workload line:
 
 Then add the lines together.
 
+## Saving pipeline
+1. **Create public link** sends the workload to `POST /api/reports`.
+2. The server checks the rate limit and the workload schema, removes the names and recalculates the report.
+3. It saves the result under a random id. The page `/r/<id>` and its preview image read it from there.
+4. **Email me this report** does the same first, then sends the details to `POST /api/leads`.
+5. The server saves the lead, checks the email limits and sends the email.
+6. The delete link in the email opens `/forget/<token>`. Its button calls `POST /api/forget`, which deletes the lead.
+
+The kind of request depends on the monthly saving: a price-drop signup for small bills, the report by default, and a call request if a visitor with large savings asks for one.
+
 ## Formulas
 Prices are USD per 1M tokens.
 
@@ -101,4 +111,18 @@ Pass the report date as `rates.asOf` to `analyzeWorkload`. The default is the da
 | Easy share: code | 30% | Mistakes are costly |
 | Easy share: agentic | 20% | Errors build up over steps |
 
-The easy shares are our own estimates, not guaranteed savings. A workload line can set its own `easyShare`, and every routed line states the share it used. The defaults still need checking against published routing research.
+The easy shares are our own estimates, not guaranteed savings. A workload line can set its own `easyShare`, and every routed line states the share it used.
+
+**Checked against published research on 2026-12-24.** The share sent to the small model, using each paper's best router:
+
+| Source | Test | Small model's share | Quality kept |
+|---|---|---|---|
+| [RouteLLM](https://arxiv.org/html/2406.18665v4), table 1 | MT Bench (chat) | 87% | 95% of GPT-4's score |
+| RouteLLM, table 2 | MMLU (knowledge questions) | 65% | 92% of GPT-4's score |
+| RouteLLM, table 3 | GSM8K (maths) | 66% | 87% of GPT-4's score |
+| [Hybrid LLM](https://arxiv.org/html/2404.14618v1) | Mixed instructions | up to 40% | No drop |
+
+- **Chat at 50%** sits inside this range.
+- **Lower shares for harder work** fit the pattern: maths and knowledge questions lost more quality than chat.
+- **Classification, summarisation, RAG, code and agentic work** were not measured directly, so those values remain our judgment.
+- The papers use 2023 models. Results with current models may differ.

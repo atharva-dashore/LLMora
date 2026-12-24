@@ -2,7 +2,7 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (end of Day 2):** the workload form, cost engine and results view work. The AI intake works with a live model. Saved reports and email are not built yet.
+> **Status (Day 3):** the workload form, cost engine, AI intake, saved reports, share page, preview image, lead form and email work. The landing page and the first deploy come next.
 
 - **Live URL:** not deployed yet
 - **Demo video:** not recorded yet
@@ -10,7 +10,7 @@ LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM 
 
 ## Quick start
 
-Requires Node.js 22 or newer. The app runs without any environment variables; only the AI intake is off.
+Requires Node.js 22 or newer. The app runs without any environment variables; only the AI intake, saving and email are off.
 
 ```bash
 git clone https://github.com/atharva-dashore/LLMora.git
@@ -23,19 +23,22 @@ npm run typecheck
 npm run docs:generate  # rebuild PRICING_SOURCES.md, MODEL_TIERS.md and the generated parts of PROMPTS.md
 ```
 
-### Turn on the AI intake
+### Turn on the AI intake, saving and email
 1. Copy `.env.example` to `.env.local`. Git ignores this file.
 2. Fill in the values:
 
 | Variable | Purpose |
 |---|---|
 | `OPENROUTER_API_KEY` | Calls the LLM. Give the key a low credit limit |
-| `DATABASE_URL` | Neon Postgres, for the daily spend cap and rate limits |
-| `RATE_LIMIT_SECRET` | Any long random text, used to hash IP addresses |
+| `DATABASE_URL` | Neon Postgres, for limits, reports and leads. Start with the owner's string; step 3 replaces it with a limited account |
+| `RATE_LIMIT_SECRET` | Any long random text, used to hash IP addresses and sign delete links |
 | `AI_MODELS` | Optional list of models to try in order. Empty means the paid defaults |
 | `AI_INTAKE` | Set to `off` to turn the intake off |
+| `RESEND_API_KEY` | Sends the report email. Without it, leads are saved but not emailed |
+| `EMAIL_FROM` | Sender on a domain verified in Resend. Empty uses a test sender that only reaches the Resend account owner |
+| `SITE_URL` | Public address used in links. Optional on Vercel |
 
-3. Run `npm run db:setup` once to create the two tables the limits need.
+3. Run `npm run db:setup` once. It creates the tables and a limited database account, then updates `.env.local`. `DATABASE_OWNER_URL` stays on your computer and never goes to the server.
 
 Deployment steps will be added with the first deploy.
 

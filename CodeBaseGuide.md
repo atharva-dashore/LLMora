@@ -8,6 +8,7 @@
 5. `src/workload/draft.ts`: how form text becomes engine input
 6. `src/components/Calculator.tsx`: how the page fits together
 7. `src/intake/service.ts`: the steps of the AI intake
+8. `src/reports/store.ts` and `src/leads/service.ts`: how reports and leads are saved
 
 ## Folders
 | Path | Purpose |
@@ -16,12 +17,15 @@
 | `src/engine/` | Math and recommendations. No network or database |
 | `src/workload/` | Form data: schema, text parsing, saving in the browser |
 | `src/intake/` | AI intake: prompt, schema, limits, redaction, LLM call |
-| `src/components/` | The form and the results |
+| `src/reports/` | Saves and loads public reports |
+| `src/leads/` | Lead form rules, storage, delete links and email |
+| `src/server/` | Database connection, rate limits and request helpers used by every endpoint |
+| `src/components/` | The form, the results and the save panel |
 | `src/lib/` | Small shared helpers, such as money formatting |
-| `src/app/` | Pages, shared styles and the `/api/intake` endpoint |
-| `scripts/` | Generates docs, and creates the intake tables |
-| `tests/` | Mirrors `catalog`, `engine`, `workload` and `intake` |
-| `db/schema.sql` | Proposed tables for reports and leads, not applied |
+| `src/app/` | Pages, shared styles, the share page `/r/[id]`, the delete page `/forget/[token]` and the endpoints in `api/` |
+| `scripts/` | Generates docs, and creates the tables and the limited database account |
+| `tests/` | Mirrors `catalog`, `engine`, `workload` and `intake`. `server` covers reports, leads and email |
+| `db/schema.sql` | Tables for reports and leads, and what the website's account may do |
 | `db/intake.sql` | Approved tables for the spend cap and rate limits |
 | `.github/workflows/ci.yml` | Lint, type-check and tests on every push to `main` |
 
@@ -33,4 +37,5 @@ A **plan** is one way to run a workload line: which models, caching on or off, b
 - **Add a model:** add it to `models.ts` and its scores to `benchmarks.ts`, then run `npm run docs:generate`.
 - **Add an announced price change:** set `cache.upcoming` on the model's cache rules. The engine shows it as a scenario until its date, then uses it.
 - **Change the prompt or its schema:** edit `src/intake/prompt.ts` or `extraction.ts`, then run `npm run docs:generate`.
+- **Change what a saved report contains:** raise `FORMAT_VERSION` in `src/reports/store.ts` and convert older reports in `loadReport`.
 - **Change an assumption:** edit `src/engine/assumptions.ts`, then update `Pipelines.md`.

@@ -1,4 +1,5 @@
 import type { DraftLine } from "@/workload/draft";
+import { logFailure } from "@/server/request";
 import { MAX_DESCRIPTION, MIN_DESCRIPTION } from "./description";
 import { parseExtraction } from "./extraction";
 import { redact } from "./redact";
@@ -36,9 +37,7 @@ export async function runIntake(input: unknown, services: IntakeServices | null)
     if (extraction.workloads.length === 0) return { ok: false, reason: "nothing-found" };
     return { ok: true, lines: toDraft(extraction, safeText) };
   } catch (error) {
-    // Only our own messages are logged in full. Parser errors can quote the visitor's text.
-    const own = error instanceof Error && error.name === "Error";
-    console.error("Intake failed:", own ? error.message : error instanceof Error ? error.name : "unknown error");
+    logFailure("Intake", error);
     return { ok: false, reason: "failed" };
   }
 }

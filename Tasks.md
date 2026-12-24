@@ -41,15 +41,22 @@
 
 ### Day 3
 
-- [ ] Check the routing shares against published research (moved from Day 2)
-- [ ] Fix the privacy, consent, access-control and deletion gaps listed in ARCHITECTURE.md. The schema must not be applied before this
-- [ ] Saved reports and public pages without personal data
-- [ ] Preview image and X card tags
-- [ ] Lead form and email (needs a domain to reach other people)
-- [ ] Finish the results page: visual polish, "tell me when prices drop" signup under $50 a month, and a Meterline call button over $1,000
+- [x] Check the routing shares against published research
+- [x] Design fixes for the privacy, consent, access-control and deletion gaps (ARCHITECTURE.md)
+- [x] Atharva: approve the design, and sharing without an email
+- [x] Tables and limited account created in Neon
+- [x] Atharva: Resend key in `.env.local`
+- [ ] Atharva: decide on a domain. Email reaches only you without one
+- [x] Atharva: approve the Day 3 commit
+- [ ] Atharva: give the Day 3 hours for BUILD_LOG.md
+- [x] Saved reports and public pages without personal data
+- [x] Preview image and X card tags
+- [x] Lead form, email and delete link
+- [x] Finish the results page: "tell me when prices drop" signup under $50 a month, and a Meterline call button over $1,000
 
 ### Day 4
 
+- [ ] Visual polish of the results and share page, with the landing page
 - [ ] Landing page and LANDING_COPY.md
 - [ ] ARCHITECTURE.md: what to change for 10,000 reports a day
 - [ ] Mobile, accessibility, Lighthouse and security checks

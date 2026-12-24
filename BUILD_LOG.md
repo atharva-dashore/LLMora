@@ -28,3 +28,17 @@ Assumptions made on Day 2:
 - If a description names one model, its other jobs use the same one. This is marked as guessed.
 - The daily spend cap is $3, to stay clearly under the $5 limit.
 - A free model is tried first during development. Paid credit is added before the deploy.
+
+## Day 3 — 2026-12-24
+**Hours worked:** not logged yet
+**Shipped today:** Saved reports with a public page and a preview image that shows the savings. Sharing works without an email. Lead form with a price-drop signup for small bills and a Meterline call request for large ones. Report email with a delete link. Database tables with a limited account that can't read emails. Rate limits and daily email limits. Routing shares checked against two published papers. 96 passing tests.
+**Learned:** Research supports sending half of chat requests to a small model, but does not measure most of our other tasks.
+**Stuck on:** The first preview image was misaligned, half empty and rebuilt on every request; it was redesigned and is now cached. Email can only reach my own address until a domain is verified.
+**Tomorrow:** Landing page, first deploy, mobile, accessibility and Lighthouse checks, and the business documents.
+
+Assumptions made on Day 3:
+- "Email and company stripped" also covers workload names, because people type company names there.
+- Sharing a report needs no email. The brief asks for the email only to receive the report.
+- Asking for a call counts as permission to be contacted. Asking for the report does not.
+- Leads are kept for 12 months.
+- Public reports are not listed in search engines.

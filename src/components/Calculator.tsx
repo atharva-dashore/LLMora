@@ -2,27 +2,32 @@
 
 import { useEffect, useRef, useState } from "react";
 import { analyzeWorkload } from "@/engine/analyze";
-import type { WorkloadReport } from "@/engine/types";
+import type { WorkloadLine, WorkloadReport } from "@/engine/types";
 import { blankLine, EXAMPLE_DRAFT, isBlank, parseDraft, type DraftErrors, type DraftLine } from "@/workload/draft";
 import { MAX_LINES } from "@/workload/schema";
 import { saveDraft, useDraft } from "@/workload/store";
 import { IntakeBox } from "./IntakeBox";
 import { LineEditor } from "./LineEditor";
 import { Results } from "./Results";
+import { SavePanel } from "./SavePanel";
 
 const today = () => new Date().toISOString().slice(0, 10);
 
 /** A report plus the form contents it was calculated from, so we can tell when it is out of date. */
 interface Calculated {
   report: WorkloadReport;
+  workload: WorkloadLine[];
   from: DraftLine[];
 }
 
-export function Calculator({ intakeOn }: { intakeOn: boolean }) {
+export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storageOn: boolean }) {
   const draft = useDraft();
   const blank = isBlank(draft);
   const [errors, setErrors] = useState<DraftErrors>({});
   const [calculated, setCalculated] = useState<Calculated | null>(null);
+  /** Changes with every calculation, so an old public link is never shown beside new results. */
+  const [reportNumber, setReportNumber] = useState(0);
+  const [wantsCall, setWantsCall] = useState(false);
   const form = useRef<HTMLFormElement>(null);
   const resultsHeading = useRef<HTMLHeadingElement>(null);
   const formHeading = useRef<HTMLHeadingElement>(null);
@@ -60,11 +65,20 @@ export function Calculator({ intakeOn }: { intakeOn: boolean }) {
     formHeading.current?.focus();
   };
 
+  const talkToMeterline = () => {
+    setWantsCall(true);
+    document.getElementById("lead-email")?.focus();
+  };
+
   const calculate = () => {
+    setWantsCall(false);
     const parsed = parseDraft(draft);
     setErrors(parsed.ok ? {} : parsed.errors);
+    setReportNumber((number) => number + 1);
     setCalculated(
-      parsed.ok ? { report: analyzeWorkload(parsed.workload, { asOf: today(), peak: false }), from: draft } : null,
+      parsed.ok
+        ? { report: analyzeWorkload(parsed.workload, { asOf: today(), peak: false }), workload: parsed.workload, from: draft }
+        : null,
     );
   };
 
@@ -126,11 +140,29 @@ export function Calculator({ intakeOn }: { intakeOn: boolean }) {
         <p role="alert" className="mt-3 font-medium text-error">
           {errorCount > 0 && `${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.`}
         </p>
-        <p className="text-sm text-muted">This form is saved in your browser, not on our servers.</p>
+        <p className="text-sm text-muted">This form is saved in your browser. It reaches our servers only if you save or share the results.</p>
       </form>
 
       {calculated && (
-        <Results report={calculated.report} outdated={calculated.from !== draft} headingRef={resultsHeading} />
+        <Results
+          report={calculated.report}
+          heading="Your results"
+          outdated={calculated.from !== draft}
+          headingRef={resultsHeading}
+          onTalk={storageOn ? talkToMeterline : undefined}
+        >
+          {storageOn ? (
+            <SavePanel
+              key={reportNumber}
+              workload={calculated.workload}
+              report={calculated.report}
+              wantsCall={wantsCall}
+              onWantsCall={setWantsCall}
+            />
+          ) : (
+            <p className="text-muted">Saving and sharing are turned off right now.</p>
+          )}
+        </Results>
       )}
     </>
   );

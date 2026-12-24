@@ -1,7 +1,9 @@
 import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { beforeAll, beforeEach, describe, expect, it } from "vitest";
-import { countTry, reserveSpend, visitorKey, type Query } from "@/intake/limits";
+import { reserveSpend } from "@/intake/spend";
+import type { Query } from "@/server/database";
+import { countTry, visitorKey } from "@/server/rateLimit";
 
 // A real Postgres running inside the test, so the SQL itself is tested.
 const database = new PGlite();
@@ -35,28 +37,28 @@ describe("daily spend cap", () => {
 describe("rate limit", () => {
   it("allows five tries an hour per visitor, without affecting others", async () => {
     const tries = [];
-    for (let i = 0; i < 6; i++) tries.push(await countTry(query, "visitor-a"));
+    for (let i = 0; i < 6; i++) tries.push(await countTry(query, "visitor-a", 5));
     expect(tries).toEqual([true, true, true, true, true, false]);
-    expect(await countTry(query, "visitor-b")).toBe(true);
+    expect(await countTry(query, "visitor-b", 5)).toBe(true);
   });
 
   it("deletes rows older than 24 hours", async () => {
     await query("insert into rate_limits (key, window_start) values ('old', now() - interval '25 hours')", []);
-    await countTry(query, "visitor-a");
+    await countTry(query, "visitor-a", 5);
     expect(await query("select key from rate_limits", [])).toEqual([{ key: "visitor-a" }]);
   });
 
   it("stores a hash that hides the address and changes every day", () => {
     const monday = new Date("2026-12-21T10:00:00Z");
-    const key = visitorKey("203.0.113.7", "secret", monday);
+    const key = visitorKey("intake", "203.0.113.7", "secret", monday);
     expect(key).toMatch(/^[0-9a-f]{64}$/);
-    expect(visitorKey("203.0.113.7", "secret", new Date("2026-12-22T10:00:00Z"))).not.toBe(key);
-    expect(visitorKey("203.0.113.8", "secret", monday)).not.toBe(key);
+    expect(visitorKey("intake", "203.0.113.7", "secret", new Date("2026-12-22T10:00:00Z"))).not.toBe(key);
+    expect(visitorKey("intake", "203.0.113.8", "secret", monday)).not.toBe(key);
   });
 
   it("counts one IPv6 network as one visitor", () => {
     const now = new Date("2026-12-21T10:00:00Z");
-    const key = (ip: string) => visitorKey(ip, "secret", now);
+    const key = (ip: string) => visitorKey("intake", ip, "secret", now);
     expect(key("2001:db8:1:2::1")).toBe(key("2001:0db8:1:2:aaaa:bbbb:cccc:dddd"));
     expect(key("2001:db8:1:3::1")).not.toBe(key("2001:db8:1:2::1"));
     expect(key("::ffff:203.0.113.7")).toBe(key("203.0.113.7"));

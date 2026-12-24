@@ -1,6 +1,6 @@
 # Architecture
 
-> Parts marked **(planned)** are designed but not built. Status: end of Day 2.
+> Status: Day 3.
 
 ## System
 
@@ -21,9 +21,13 @@ flowchart TD
   S -->|valid| E[Cost engine: pure TypeScript]
   C[(Catalog: prices, cache rules, tiers)] --> E
   E --> R[Results view]
-  R --> D[(Postgres: reports, leads - planned)]
-  D --> P[Public report and preview image - planned]
-  D --> M[Email with report link - planned]
+  R -->|create public link| N[Reports API: rate limit, recalculates]
+  N --> D[(Postgres: reports)]
+  D --> P[Public page and preview image, cached]
+  P -->|check your own bill| U
+  R -->|email, optional| O[Leads API: rate limit]
+  O --> K[(Postgres: leads)]
+  O --> M[Email through Resend: report link and delete link]
 ```
 
 ## Data flow
@@ -31,19 +35,21 @@ flowchart TD
 2. The LLM only turns words into form fields. Its output is checked against a schema.
 3. The visitor reviews the fields, with guessed values marked, before anything is calculated.
 4. The cost engine calculates the report. No AI is involved.
-5. The report is saved with the prices used, so an old link never changes.
+5. Nothing is saved until the visitor shares the report or asks for it by email. The server then recalculates it from the workload and saves the result, so an old link never changes.
 6. The public page reads only the `reports` table. Emails live in `leads`.
+7. A lead is saved before its email is sent, so an email problem never loses it. The visitor is told when no email went out.
 
 ## Cost engine
 See [Pipelines.md](Pipelines.md) for the formulas and lever order. The engine takes a workload and returns a report. It has no network, database or clock access, so the same input always gives the same result. The report date is passed in, because some prices change on announced dates.
 
 ## Where the calculation runs
-The form, engine and results run in the browser, so results are instant and form data is not sent to a server. Only a plain-English description is, if the visitor chooses to write one. The catalog holds only public prices and scores. When reports are saved, the server must recalculate them from the workload instead of trusting numbers sent by the browser.
+The form, engine and results run in the browser, so results are instant and form data is not sent to a server. Only a plain-English description is, if the visitor chooses to write one. The catalog holds only public prices and scores. When a report is saved, the server recalculates it from the workload instead of trusting numbers sent by the browser.
 
 ## Why this stack
 - **Next.js and TypeScript:** one project covers the pages, server endpoints and preview images, and the LLM key stays on the server.
 - **Zod:** one schema checks every workload line before it reaches the engine. The LLM output has its own schema, and the reviewed form then goes through this one too.
 - **Postgres on Neon:** the spend cap needs a safe update when requests arrive together, which one SQL statement can do.
+- **Resend:** a simple email API with a free plan of 100 emails a day. It is called directly, without another package.
 - **Vitest:** fast tests that share the app's TypeScript setup.
 
 ## Keeping LLM cost and latency bounded
@@ -69,29 +75,42 @@ Tested on 23 Dec with a live model and the hosted database. A typical call takes
 - The description is never saved or logged.
 - IP addresses are stored only as salted hashes that change daily. IPv6 addresses are grouped by /64 network. Rows older than 24 hours are deleted by the next request, so the last rows stay if nobody visits.
 
-## Database review (before applying)
-`db/schema.sql` (reports and leads) is a proposal and has not been run. `db/intake.sql` (spend and rate limits) was approved on 23 Dec and tested on a local Postgres. It is now applied to the Neon database. The list below is findings, not changes.
+## Limits on saving and email
+| Limit | Value | What happens at the limit |
+|---|---|---|
+| Saved reports | 10 per visitor per clock hour | A message asks the visitor to try later |
+| Lead form | 5 per visitor per clock hour | Same |
+| Emails to one address | 3 a day | The lead is saved, and the page says no email was sent |
+| Emails in total | 80 a day, below Resend's 100 | Same |
 
-**Access controls**
-- The schema defines no roles or permissions, so whichever account the app uses could read everything. Suggested: an app role limited to the operations it needs, and a separate owner role for migrations.
-- Report ids must come from a secure random generator with at least 128 bits, because the link is the only protection.
-- The connection string must stay on the server. No endpoint should list reports.
+- Text fields have a length limit, and a request body can hold 20,000 characters.
+- The email holds nothing the visitor typed, so the form can't be used to send someone a message.
+- Sending the same request twice sends one email. The reply looks the same as an unsent email, so nobody can test whether an address signed up.
+- Links in emails are built from settings, never from the request.
 
-**Privacy separation**
-- Good: email, company and role live only in `leads`, and the public page needs only `reports`.
-- Gap: `reports.workload` includes the user's free-text line labels, which could name a company. Suggested: leave labels out of the public page, or warn the user before sharing.
-- Gap: the visitor's plain-English text should not be saved in `reports`.
-- Gap: there is no consent time, unsubscribe marker or deletion rule for `leads`.
-- Fixed: a hashed IP is still personal data, so `rate_limits` uses a secret salt that changes daily and deletes old rows.
+## The share page
+`/r/<id>` is built on its first visit and cached for a day, and its preview image for a week, so a popular link rarely reaches the database. The image shows the yearly saving, or says there is little to save. The page starts with a button to check your own bill. Sharing needs no email, because every extra step would mean fewer shared links.
 
-**Migration readiness**
-- There is one plain SQL file: no migration tool, version history or rollback.
-- `unique (report_id, email, kind)` does not stop duplicates when `report_id` is empty, because Postgres treats empty values as different. Price-alert signups could repeat.
-- `email` is case-sensitive, so the same address can be stored twice.
-- Saved results have no version number, so old reports could break when the result format changes.
-- Fixed: `llm_spend` now rejects negative values.
+## Reports and leads: privacy design
+`db/schema.sql` closes the gaps found in the Day 1 review. It was approved and applied on 24 Dec.
 
-**Decision (22 Dec, repeated 23 Dec):** reports and leads are not applied until the privacy, consent, access-control and deletion gaps are fixed. After that, test the migration on an empty database branch first.
+| Gap | Fix |
+|---|---|
+| A report could name a company | Reports never store line names, the plain-English description, email or company. The public page shows "Workload 1", "Workload 2" |
+| Links could be guessed | Ids hold 128 random bits. Nothing lists reports, and search engines are asked not to index them |
+| The website could read every lead | It gets its own database account, `llmora_app`. It can save and delete leads, but can't read emails or company names. The owner reads them in the Neon console |
+| No record of consent | A separate, unticked box allows contact by Meterline. We store when it was ticked. Asking for a call also counts. Getting the report does not depend on it |
+| No way to delete | Each email has a signed link to a page with a delete button. Opening the link alone deletes nothing, because mail scanners open links |
+| Leads kept forever | Deleted after 12 months, whenever a new lead is saved |
+| Duplicates | Emails are stored in lower case, and each report, email and request type is saved once |
+| Old reports could break | Each report has a format version |
+
+**Limits of this design**
+- The app can still delete leads if its account is misused, but not read them.
+- Deleting a lead does not remove the email from our email provider at once. Resend keeps email data for 30 days.
+- The 12-month clean-up needs a new lead to trigger it.
+- Someone whose email was never sent has no delete link. The owner deletes those by hand.
+- Changing `RATE_LIMIT_SECRET` breaks old delete links.
 
 ## At 10,000 reports a day
 To be completed once the database and deployment exist and can be measured.
