@@ -6,7 +6,9 @@ import type { WorkloadLine, WorkloadReport } from "@/engine/types";
 import { blankLine, EXAMPLE_DRAFT, isBlank, parseDraft, type DraftErrors, type DraftLine } from "@/workload/draft";
 import { MAX_LINES } from "@/workload/schema";
 import { saveDraft, useDraft } from "@/workload/store";
+import { BillSoFar } from "./BillSoFar";
 import { IntakeBox } from "./IntakeBox";
+import { LightBars } from "./LightBars";
 import { LineEditor } from "./LineEditor";
 import { Results } from "./Results";
 import { SavePanel } from "./SavePanel";
@@ -34,7 +36,9 @@ export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storage
   const [reviewNote, setReviewNote] = useState("");
 
   useEffect(() => {
-    if (calculated) resultsHeading.current?.focus();
+    if (!calculated) return;
+    resultsHeading.current?.focus({ preventScroll: true });
+    resultsHeading.current?.scrollIntoView();
   }, [calculated]);
 
   useEffect(() => {
@@ -86,18 +90,25 @@ export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storage
 
   return (
     <>
-      <IntakeBox enabled={intakeOn} onLines={reviewLines} />
+      <section className="on-night relative isolate text-white">
+        <div className="absolute inset-0 -z-10"><LightBars kept={0.5} /></div>
+        <div className="wrap rise pt-32 pb-24 text-center sm:pt-36 lg:pb-32">
+          <h1 className="text-5xl sm:text-7xl">Check your LLM bill</h1>
+          <IntakeBox enabled={intakeOn} onLines={reviewLines} />
+        </div>
+      </section>
+
       <form
         ref={form}
         noValidate
-        className="mt-8"
+        className="wrap py-12 lg:py-16"
         onSubmit={(event) => {
           event.preventDefault();
           calculate();
         }}
       >
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 ref={formHeading} tabIndex={-1} className="text-2xl font-bold outline-none">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+          <h2 ref={formHeading} tabIndex={-1} className="text-3xl outline-none sm:text-5xl">
             Your workloads
           </h2>
           {/* One button, so the example can never overwrite something the visitor typed. */}
@@ -110,50 +121,50 @@ export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storage
           </button>
         </div>
 
-        <p role="status" className={reviewNote ? "mb-4 rounded-lg bg-notice-soft p-3 font-medium" : "sr-only"}>
+        <p role="status" className={reviewNote ? "mb-6 rounded-2xl bg-mint p-5 font-medium" : "sr-only"}>
           {reviewNote}
         </p>
 
-        <div className="space-y-5">
-          {draft.map((line, index) => (
-            <LineEditor
-              key={line.id}
-              line={line}
-              position={index + 1}
-              errors={errors[line.id]}
-              onChange={updateLine}
-              onRemove={draft.length > 1 ? () => saveDraft(draft.filter((l) => l.id !== line.id)) : undefined}
-            />
-          ))}
-        </div>
-
-        <div className="mt-5 flex flex-wrap gap-3">
-          <button type="submit" className="button button-primary">
-            Calculate savings
-          </button>
-          {draft.length < MAX_LINES && (
-            <button type="button" className="button" onClick={() => saveDraft([...draft, blankLine(crypto.randomUUID())])}>
-              Add another workload
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_21rem] lg:gap-8">
+          <div className="min-w-0 space-y-6">
+            {draft.map((line, index) => (
+              <LineEditor
+                key={line.id}
+                line={line}
+                position={index + 1}
+                errors={errors[line.id]}
+                onChange={updateLine}
+                onRemove={draft.length > 1 ? () => saveDraft(draft.filter((l) => l.id !== line.id)) : undefined}
+              />
+            ))}
+            {draft.length < MAX_LINES && (
+              <button type="button" className="button" onClick={() => saveDraft([...draft, blankLine(crypto.randomUUID())])}>
+                Add another workload
+              </button>
+            )}
+          </div>
+          <BillSoFar draft={draft} asOf={today()}>
+            <button type="submit" className="button button-lime w-full text-lg">
+              Calculate savings
             </button>
-          )}
+            <p role="alert" className="font-medium text-[#ffb3a1] not-empty:mt-3">
+              {errorCount > 0 && `${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.`}
+            </p>
+          </BillSoFar>
         </div>
-        <p role="alert" className="mt-3 font-medium text-error">
-          {errorCount > 0 && `${errorCount} ${errorCount === 1 ? "field needs" : "fields need"} attention.`}
-        </p>
-        <p className="text-sm text-muted">This form is saved in your browser. It reaches our servers only if you save or share the results.</p>
       </form>
 
       {calculated && (
         <Results
           report={calculated.report}
-          heading="Your results"
+          heading="Your corrected bill"
+          key={reportNumber}
           outdated={calculated.from !== draft}
           headingRef={resultsHeading}
           onTalk={storageOn ? talkToMeterline : undefined}
         >
           {storageOn ? (
             <SavePanel
-              key={reportNumber}
               workload={calculated.workload}
               report={calculated.report}
               wantsCall={wantsCall}

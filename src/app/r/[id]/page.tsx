@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Arrow } from "@/components/Arrow";
+import { LightBars } from "@/components/LightBars";
 import { Results } from "@/components/Results";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import type { WorkloadReport } from "@/engine/types";
-import { formatUsd } from "@/lib/format";
+import { formatDate, formatUsd } from "@/lib/format";
+import { keptShare } from "@/lib/light";
 import { getReport } from "./report";
 
 /** A saved report never changes, so each page is built on its first visit and kept for a day. */
@@ -32,14 +37,24 @@ export async function generateMetadata({ params }: PageProps<"/r/[id]">): Promis
 export default async function ReportPage({ params }: PageProps<"/r/[id]">) {
   const { report, asOf, pricesCheckedOn } = await getReport((await params).id);
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-12">
-      <Link href="/" className="text-lg font-bold">LLMora</Link>
-      <h1 className="mt-6 max-w-3xl text-balance text-3xl font-bold tracking-tight sm:text-4xl">{headline(report)}</h1>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        <Link href="/" className="button button-primary inline-flex items-center">Check your own LLM bill</Link>
-        <p className="text-muted">Free. No login or email needed.</p>
-      </div>
-      <Results report={report} pricesCheckedOn={pricesCheckedOn} heading={`Report from ${asOf}`} />
-    </main>
+    <>
+      <SiteHeader />
+      <main id="main">
+        <section className="on-night relative isolate text-white">
+          <div className="absolute inset-0 -z-10"><LightBars kept={keptShare(report.currentMonthly, report.optimisedMonthly)} /></div>
+          <div className="wrap rise pt-32 pb-60 text-center sm:pt-40">
+            <h1 className="mx-auto max-w-4xl text-[2.75rem] sm:text-7xl">{headline(report)}</h1>
+            <div className="mt-9 flex flex-col items-center gap-4">
+              <Link href="/check" className="button min-h-13 px-6 text-lg">Check your own LLM bill <Arrow /></Link>
+              <p className="text-[#dcebe2]">Free. No login, no email.</p>
+            </div>
+          </div>
+        </section>
+        <div className="pt-8">
+          <Results report={report} pricesCheckedOn={pricesCheckedOn} heading={`Report from ${formatDate(asOf)}`} />
+        </div>
+      </main>
+      <SiteFooter />
+    </>
   );
 }

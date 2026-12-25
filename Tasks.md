@@ -48,7 +48,7 @@
 - [x] Atharva: Resend key in `.env.local`
 - [ ] Atharva: decide on a domain. Email reaches only you without one
 - [x] Atharva: approve the Day 3 commit
-- [ ] Atharva: give the Day 3 hours for BUILD_LOG.md
+- [x] Day 3 hours in BUILD_LOG.md
 - [x] Saved reports and public pages without personal data
 - [x] Preview image and X card tags
 - [x] Lead form, email and delete link
@@ -56,12 +56,17 @@
 
 ### Day 4
 
-- [ ] Visual polish of the results and share page, with the landing page
-- [ ] Landing page and LANDING_COPY.md
-- [ ] ARCHITECTURE.md: what to change for 10,000 reports a day
-- [ ] Mobile, accessibility, Lighthouse and security checks
-- [ ] GTM.md, UNIT_ECONOMICS.md, METRICS.md
-- [ ] Design.md
+- [x] Atharva: choose the visual direction (the first design was rejected and replaced)
+- [x] Redesign the form, results, share page and preview image in one style
+- [x] Landing page and LANDING_COPY.md
+- [x] ARCHITECTURE.md: what to change for 10,000 reports a day
+- [x] Mobile, accessibility, Lighthouse and security checks on a local server
+- [x] GTM.md, UNIT_ECONOMICS.md, METRICS.md
+- [x] Design.md
+- [ ] Atharva: read the three business documents and change anything you disagree with
+- [x] Atharva: approve the Day 4 commit
+- [x] Day 4 hours in BUILD_LOG.md
+- [ ] First deploy, then repeat Lighthouse there and check the card on X
 
 ### Days 5 and 6
 

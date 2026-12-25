@@ -11,15 +11,15 @@ function recommendation({ action, currentModel, recommendedModel, levers }: Line
 }
 
 function LowImpact() {
-  return <span className="rounded bg-notice-soft px-2 py-0.5 text-sm font-medium whitespace-nowrap">Low impact</span>;
+  return <span className="tag">Low impact</span>;
 }
 
 export function LineResult({ report, position }: { report: LineReport; position: number }) {
   const { line, currentModel, options, assumptions, scenarios, routingIdea } = report;
   return (
-    <article className="panel min-w-0 p-4 sm:p-6">
-      <h4 className="text-lg font-bold">{line.label || `Workload ${position}`}</h4>
-      <dl className="mt-3 grid gap-4 sm:grid-cols-3">
+    <article className="sheet min-w-0 p-5 sm:p-8">
+      <h4 className="text-2xl">{line.label || `Workload ${position}`}</h4>
+      <dl className="mt-5 grid gap-x-6 gap-y-4 rounded-2xl bg-page p-5 sm:grid-cols-3">
         <div>
           <dt className="text-sm text-muted">Today</dt>
           <dd className="font-medium">{currentModel.name}</dd>
@@ -34,10 +34,10 @@ export function LineResult({ report, position }: { report: LineReport; position:
         </div>
         <div>
           <dt className="text-sm text-muted">Saving</dt>
-          <dd className="font-bold text-accent tabular-nums">{formatUsd(report.saving)} a month</dd>
+          <dd className="text-xl font-semibold tracking-tight text-leaf tabular-nums">{formatUsd(report.saving)} a month</dd>
         </div>
       </dl>
-      <p className="mt-4">{report.reason}</p>
+      <p className="mt-5 max-w-3xl">{report.reason}</p>
       {report.notes.length > 0 && (
         <ul className="mt-2 list-disc space-y-1 pl-5 text-muted">
           {report.notes.map((note) => (
@@ -52,7 +52,7 @@ export function LineResult({ report, position }: { report: LineReport; position:
         </p>
       )}
 
-      <h5 className="mt-6 font-bold">Models to compare</h5>
+      <h5 className="mt-7 font-semibold">Models to compare</h5>
       {options.length === 0 ? (
         <p className="mt-1 text-muted">No other model in our catalog meets your quality need for less.</p>
       ) : (
@@ -79,7 +79,7 @@ export function LineResult({ report, position }: { report: LineReport; position:
 
       {assumptions.length + scenarios.length > 0 && (
         <details className="mt-4">
-          <summary className="min-h-11 cursor-pointer py-2 font-medium">Assumptions and what-ifs</summary>
+          <summary className="min-h-11 py-2.5 font-semibold">Assumptions and what-ifs</summary>
           <ul className="mt-1 list-disc space-y-1 pl-5 text-muted">
             {assumptions.map((note) => (
               <li key={note}>{note}</li>

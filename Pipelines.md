@@ -14,6 +14,12 @@ workload → analyze.ts → cost.ts → explain.ts → report → components/Res
 catalog → scripts/docs.ts → PRICING_SOURCES.md, MODEL_TIERS.md
 ```
 
+## Landing page calculator
+1. `LiveHero.tsx` holds one workload line. The four examples only fill in its values.
+2. Every change runs `analyzeLine`, the same function the full report uses.
+3. The share of the bill that is left goes to `lib/light.ts`, which sets the height of the light columns. Shared reports and preview images use the same function.
+4. **Edit every detail** saves the setup as a form draft and opens `/check`. If the form already has something in it, that stays.
+
 ## Intake pipeline (optional)
 1. `IntakeBox.tsx` sends the description to `/api/intake`.
 2. `intake/service.ts` checks, in this order: AI on, length, tries this hour, spend today. Private details are removed before the spend check.

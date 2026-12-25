@@ -36,6 +36,12 @@
 - The yearly saving is the monthly saving times 12. It does not blend in price changes announced for later in the year; the scenario shows those.
 - Removing the minimum gain means some lines now suggest a switch worth only a few dollars. They carry a low-impact label.
 
+## Pages
+- **No full script policy (CSP).** Next.js adds small inline scripts, and allowing only those would make every page render on each visit. The site shows no content written by other visitors, so the risk is low.
+- **Lighthouse ran on a local server only.** It must be repeated on the deployed site.
+- The landing page was checked at 1512px and 390px wide, in Chrome and Edge. Safari and Firefox are not checked.
+- **The business documents rest on assumptions.** Meterline is fictional, so its margins and conversion rates are estimates.
+
 ## Tooling
 - `npm install` warns that ESLint 9 is no longer supported. ESLint 10 has not been tried with the Next.js rules yet.
 - TypeScript stays on 6.0 because the lint tools do not support version 7.

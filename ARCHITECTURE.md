@@ -1,12 +1,13 @@
 # Architecture
 
-> Status: Day 3.
+> Status: Day 4.
 
 ## System
 
 ```mermaid
 flowchart TD
-  U[Visitor] --> F[Workload form, saved in the browser]
+  U[Visitor] --> H[Landing page with a working calculator]
+  H --> F[Workload form, saved in the browser]
   U --> T[Plain-English text box]
   T --> I[Intake API: length limit, rate limit, spend cap]
   I <--> Q[(Postgres: spend, rate limits)]
@@ -69,6 +70,13 @@ Tested on 23 Dec with a live model and the hosted database. A typical call takes
 - **If the database can't confirm a limit, no LLM call is made.**
 - **When the cap is hit,** the visitor sees "This feature has reached its limit for today" and can still use the form.
 
+## Pages
+- `/` is the landing page. It is rebuilt once a day, so prices with a start date stay right. Its calculator uses the same engine as the full form.
+- `/check` is the form and the results. "Edit every detail" on the landing page carries the setup over, but never replaces something the visitor typed.
+- `/r/<id>` is a shared report, and `/forget/<token>` deletes a lead.
+
+Every page sends headers that block framing by other sites, forms posting elsewhere, plugins, and access to the camera, microphone and location. There is no full script policy yet (see KnownIssues.md).
+
 ## Privacy of the intake
 - Emails, links, keys and long numbers are removed before the text leaves our server. Names can't be detected reliably, so the form asks visitors to leave them out.
 - OpenRouter may only use providers that keep no prompts and don't train on them. No IP address or user id is sent.
@@ -113,4 +121,15 @@ Tested on 23 Dec with a live model and the hosted database. A typical call takes
 - Changing `RATE_LIMIT_SECRET` breaks old delete links.
 
 ## At 10,000 reports a day
-To be completed once the database and deployment exist and can be measured.
+That is about 7 a minute on average, and perhaps 60 a minute at busy times. The calculation runs in the browser, so it costs us nothing. These parts would break first:
+
+| Part | Today | At 10,000 a day | Change |
+|---|---|---|---|
+| Report storage | A two-workload report is about 9 KB | About 90 MB a day, or 33 GB a year | Store only the workload, date and price version, and recalculate on view. Keep old price lists in the catalog. That cuts each row to about 1 KB |
+| AI intake | About 650 calls a day under the $3 cap | About $5 a day if everyone used it, which passes our limit | Raise the cap with the owner's approval, or reuse the answer for identical descriptions |
+| Email | 80 a day on Resend's free plan | About 1,000 if one in ten asks | A paid plan, and a queue so a slow email service doesn't delay the visitor |
+| Rate limits | Each request also deletes old rows | More writes, all on one small table | Move the counts to Redis, or delete old rows on a schedule |
+| Shared pages | Cached for a day after the first visit | Popular links still come from the cache | No change |
+| Deleting old leads | Runs when a lead is saved | Runs too often | A daily scheduled job |
+
+The first change would be report storage, because it fills the database even when nobody opens the reports. The numbers other than the 9 KB and the AI cost are estimates. Nothing has been load-tested.

@@ -7,3 +7,8 @@ export function formatUsd(value: number): string {
   if (Math.abs(value) < 0.005) return "$0";
   return Math.abs(value) < 100 ? cents.format(value) : whole.format(value);
 }
+
+const day = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" });
+
+/** "2026-12-24" becomes "24 December 2026". */
+export const formatDate = (isoDate: string) => day.format(new Date(isoDate));

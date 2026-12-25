@@ -22,10 +22,10 @@ export function Field({ id, label, hint, error, marker, children }: FieldProps) 
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(" ");
   return (
     <div>
-      <label htmlFor={id} className="mb-1 block font-medium">
+      <label htmlFor={id} className="mb-1.5 block font-medium">
         {label}
         {marker && (
-          <span className="ml-2 inline-block rounded bg-notice-soft px-2 text-sm">{marker}</span>
+          <span className="tag ml-2">{marker}</span>
         )}
       </label>
       {children({
@@ -35,12 +35,12 @@ export function Field({ id, label, hint, error, marker, children }: FieldProps) 
         "aria-describedby": describedBy || undefined,
       })}
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-sm text-muted">
+        <p id={`${id}-hint`} className="mt-1.5 text-sm text-muted">
           {hint}
         </p>
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-1 text-sm font-medium text-error">
+        <p id={`${id}-error`} className="mt-1.5 text-sm font-medium text-error">
           {error}
         </p>
       )}

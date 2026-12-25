@@ -22,4 +22,7 @@
 - Plan by day: [Roadmap.md](Roadmap.md)
 - Finding your way in the code: [CodeBaseGuide.md](CodeBaseGuide.md)
 - Logic and formulas: [Pipelines.md](Pipelines.md)
+- Look and feel: [Design.md](Design.md)
+- Landing page text: [LANDING_COPY.md](LANDING_COPY.md)
+- Business plan: [GTM.md](GTM.md), [UNIT_ECONOMICS.md](UNIT_ECONOMICS.md), [METRICS.md](METRICS.md)
 - Known problems: [KnownIssues.md](KnownIssues.md)

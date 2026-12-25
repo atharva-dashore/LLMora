@@ -17,3 +17,7 @@
 - Day 2: Claude Code fixed the prompt rule for repeated text and broke the rule for prompt length. Running the same descriptions again exposed it.
 - Day 2: Claude Code's table setup script passed type-check but crashed on its first real run.
 - Day 2: the backup model changed from Mistral 5 Flash to GLM-5.3 Flash after live calls took 15 and 24 seconds.
+- Day 3: Claude Code's first preview image was misaligned, half empty and rebuilt on every request. Looking at the real picture exposed it.
+- Day 3: decision made with research. The routing shares were checked against two papers, which supported the chat value but did not measure most other tasks.
+- Day 4: decision reversed. Claude Code's first full design, flat yellow with black type, passed every automated check, but Atharva rejected it as generic and gave a reference site. It was replaced the same day.
+- Day 4: Claude Code's first form layout squeezed the quality choices into three lines, and the page did not scroll to the results. Tests passed; looking at it in the browser exposed both.

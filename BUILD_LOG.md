@@ -30,7 +30,7 @@ Assumptions made on Day 2:
 - A free model is tried first during development. Paid credit is added before the deploy.
 
 ## Day 3 — 2026-12-24
-**Hours worked:** not logged yet
+**Hours worked:** 3
 **Shipped today:** Saved reports with a public page and a preview image that shows the savings. Sharing works without an email. Lead form with a price-drop signup for small bills and a Meterline call request for large ones. Report email with a delete link. Database tables with a limited account that can't read emails. Rate limits and daily email limits. Routing shares checked against two published papers. 96 passing tests.
 **Learned:** Research supports sending half of chat requests to a small model, but does not measure most of our other tasks.
 **Stuck on:** The first preview image was misaligned, half empty and rebuilt on every request; it was redesigned and is now cached. Email can only reach my own address until a domain is verified.
@@ -42,3 +42,15 @@ Assumptions made on Day 3:
 - Asking for a call counts as permission to be contacted. Asking for the report does not.
 - Leads are kept for 12 months.
 - Public reports are not listed in search engines.
+
+## Day 4 — 2026-12-25
+**Hours worked:** 2
+**Shipped today:** One design for the whole site, based on light that falls as the bill does. Landing page with a working calculator in the hero, real prices, labelled mock quotes and a FAQ. Redesigned form with a running total, results, share page and preview image. Security headers. LANDING_COPY, GTM, UNIT_ECONOMICS, METRICS and Design documents, and the 10,000-reports section. Lighthouse on mobile, on a local server: 100 for performance, accessibility and best practices on the landing, form and share pages.
+**Learned:** A report that saves a customer 90% can remove most of what Meterline would earn from them. The remaining bill is a better sign of a good customer than the saving.
+**Stuck on:** The first complete design, flat yellow with black type, looked generic, so it was replaced the same day using tasteskill.dev as a reference. Also, the first version of the form squeezed the quality choices into three lines, and the page did not scroll to the results after calculating. Both were fixed after looking at it in the browser.
+**Tomorrow:** First deploy, checks on the live site, screenshots and the demo video.
+
+Assumptions made on Day 4:
+- The brief asks for mocked social proof, so the quotes are invented and labelled that way on the page.
+- The landing page and the form are separate pages, so the landing page can be cached and stay fast.
+- Meterline buys capacity at 70% of list price. All other business assumptions are in UNIT_ECONOMICS.md.

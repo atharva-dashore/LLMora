@@ -2,11 +2,11 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (Day 3):** the workload form, cost engine, AI intake, saved reports, share page, preview image, lead form and email work. The landing page and the first deploy come next.
+> **Status (Day 4):** all features and the landing page work. The first deploy comes next.
 
 - **Live URL:** not deployed yet
 - **Demo video:** not recorded yet
-- **Screenshots:** to be added when the design is final
+- **Screenshots:** to be added after the deploy
 
 ## Quick start
 

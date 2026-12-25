@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { BLANK_DRAFT, restoreDraft, type DraftLine } from "./draft";
+import { BLANK_DRAFT, isBlank, restoreDraft, type DraftLine } from "./draft";
 
 const STORAGE_KEY = "llmora:workload:v1";
 
@@ -26,6 +26,11 @@ export function saveDraft(next: DraftLine[]): void {
     // Same as above: keep working without saving.
   }
   listeners.forEach((notify) => notify());
+}
+
+/** Used by the landing page. Never replaces something the visitor typed. */
+export function fillIfBlank(next: DraftLine[]): void {
+  if (isBlank(readDraft())) saveDraft(next);
 }
 
 function subscribe(notify: () => void): () => void {

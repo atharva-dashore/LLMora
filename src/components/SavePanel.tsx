@@ -4,6 +4,7 @@ import type { WorkloadLine, WorkloadReport } from "@/engine/types";
 import { MAX_DETAIL, MAX_EMAIL, SPEND_BANDS, type LeadKind } from "@/leads/lead";
 import { formatUsd } from "@/lib/format";
 import { Field } from "./Field";
+import { ShareCard } from "./ShareCard";
 
 const TIMEOUT_MS = 20_000;
 const FAILED = "Something went wrong. Please try again.";
@@ -102,16 +103,19 @@ export function SavePanel({ workload, report, wantsCall, onWantsCall }: SavePane
   const postText = band === "low" ? "I checked what my LLM bill should be." : `My LLM bill could drop from ${formatUsd(currentMonthly)} to ${formatUsd(optimisedMonthly)} a month.`;
 
   return (
-    <div className="grid gap-5 lg:grid-cols-2">
-      <section className="panel p-4 sm:p-6" aria-labelledby="share-heading">
-        <h3 id="share-heading" className="text-xl font-bold">Share this report</h3>
+    <div className="grid gap-6 lg:grid-cols-2">
+      <section className="sheet p-6 sm:p-9" aria-labelledby="share-heading">
+        <h3 id="share-heading" className="text-2xl sm:text-3xl">Share this report</h3>
         <p className="mt-2">
           Anyone with the link can see your models, volumes and savings. Workload names are left out, and you don&apos;t need an email.
         </p>
         {link === "" ? (
-          <button type="button" className="button button-primary mt-4" aria-disabled={busy} onClick={() => !busy && void share()}>
-            {busy ? "Saving..." : "Create public link"}
-          </button>
+          <>
+            <button type="button" className="button button-primary mt-4 mb-6" aria-disabled={busy} onClick={() => !busy && void share()}>
+              {busy ? "Saving..." : "Create public link"}
+            </button>
+            <ShareCard report={report} />
+          </>
         ) : (
           <div className="mt-4 space-y-3">
             <input
@@ -126,14 +130,14 @@ export function SavePanel({ workload, report, wantsCall, onWantsCall }: SavePane
                 Copy link
               </button>
               <a
-                className="button inline-flex items-center"
+                className="button"
                 target="_blank"
                 rel="noreferrer"
                 href={`https://x.com/intent/tweet?${new URLSearchParams({ text: postText, url: link })}`}
               >
                 Post on X
               </a>
-              <a className="button inline-flex items-center" href={link} target="_blank" rel="noreferrer">
+              <a className="button" href={link} target="_blank" rel="noreferrer">
                 Open report
               </a>
             </div>
@@ -143,15 +147,15 @@ export function SavePanel({ workload, report, wantsCall, onWantsCall }: SavePane
               alt="The preview people see when you post this link"
               width={1200}
               height={630}
-              className="h-auto w-full rounded-lg"
+              className="h-auto w-full rounded-[1.25rem]"
             />
           </div>
         )}
         <p role="status" className="mt-3 font-medium">{shareNote}</p>
       </section>
 
-      <section className="panel p-4 sm:p-6" aria-labelledby="email-heading">
-        <h3 id="email-heading" className="text-xl font-bold">
+      <section className="sheet p-6 sm:p-9" aria-labelledby="email-heading">
+        <h3 id="email-heading" className="text-2xl sm:text-3xl">
           {band === "low" ? "Tell me when prices drop for my stack" : "Email me this report"}
         </h3>
         <form
@@ -212,7 +216,7 @@ export function SavePanel({ workload, report, wantsCall, onWantsCall }: SavePane
             <label className="flex min-h-11 items-center gap-3">
               <input
                 type="checkbox"
-                className="size-5 shrink-0 accent-accent"
+                className="size-5 shrink-0"
                 checked={wantsCall}
                 onChange={(event) => onWantsCall(event.target.checked)}
               />
@@ -223,7 +227,7 @@ export function SavePanel({ workload, report, wantsCall, onWantsCall }: SavePane
             <label className="flex min-h-11 items-center gap-3">
               <input
                 type="checkbox"
-                className="size-5 shrink-0 accent-accent"
+                className="size-5 shrink-0"
                 checked={form.contactOk}
                 onChange={(event) => set({ contactOk: event.target.checked })}
               />

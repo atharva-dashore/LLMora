@@ -35,11 +35,11 @@ export function buildEmail({ kind, report, reportUrl, forgetUrl }: EmailParts): 
   return {
     subject: band === "low" ? "Your LLM cost report" : `Your LLM cost report: save ${formatUsd(annualSaving)} a year`,
     text: `${INTRO[kind]}\n\n${summary}\n\nSee the full report: ${reportUrl}\n\n${notice} Delete these details: ${forgetUrl}\n`,
-    html: `<div style="font-family:sans-serif;font-size:16px;line-height:1.5;color:#13211c;max-width:560px">
+    html: `<div style="font-family:sans-serif;font-size:16px;line-height:1.5;color:#08160f;max-width:560px">
 <p>${INTRO[kind]}</p>
 <p>${summary}</p>
-<p><a href="${reportUrl}" style="display:inline-block;background:#0b6b4f;color:#ffffff;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">See the full report</a></p>
-<p style="font-size:14px;color:#51605a">${notice} <a href="${forgetUrl}" style="color:#51605a">Delete these details</a></p>
+<p><a href="${reportUrl}" style="display:inline-block;background:#05130e;color:#ffffff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold">See the full report</a></p>
+<p style="font-size:14px;color:#52615a">${notice} <a href="${forgetUrl}" style="color:#52615a">Delete these details</a></p>
 </div>`,
   };
 }

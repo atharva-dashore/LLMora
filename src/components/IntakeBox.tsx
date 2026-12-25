@@ -47,7 +47,7 @@ export function IntakeBox({ enabled, onLines }: { enabled: boolean; onLines: (li
   const [message, setMessage] = useState("");
 
   if (!enabled) {
-    return <p className="mt-8 text-muted">{MESSAGES.off} You can fill in the form yourself.</p>;
+    return <p className="mt-6 text-lg text-[#dcebe2]">{MESSAGES.off} You can fill in the form yourself.</p>;
   }
 
   const submit = async () => {
@@ -66,35 +66,37 @@ export function IntakeBox({ enabled, onLines }: { enabled: boolean; onLines: (li
 
   return (
     <form
-      className="panel mt-8 p-4 sm:p-6"
+      className="bezel mx-auto mt-10 max-w-4xl text-left text-ink"
       onSubmit={(event) => {
         event.preventDefault();
         if (!busy) void submit();
       }}
     >
-      <Field
-        id="description"
-        label="Describe how you use LLMs"
-        hint="An AI model fills in the form from this. Leave out names, customer data and secrets. You check everything before we calculate."
-      >
-        {(control) => (
-          <textarea
-            {...control}
-            rows={4}
-            maxLength={MAX_DESCRIPTION}
-            placeholder={PLACEHOLDER}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
-        )}
-      </Field>
-      <div className="mt-4 flex flex-wrap items-center gap-4">
-        <button type="submit" className="button button-primary" aria-disabled={busy}>
-          {busy ? "Reading your description..." : "Fill in the form for me"}
-        </button>
-        <p role="alert" className="font-medium text-error">
-          {message}
-        </p>
+      <div className="rounded-sheet bg-surface p-5 sm:p-7">
+        <Field
+          id="description"
+          label="Describe how you use LLMs"
+          hint="An AI model fills in the form from this. Leave out names, customer data and secrets. You check everything before we calculate."
+        >
+          {(control) => (
+            <textarea
+              {...control}
+              rows={4}
+              maxLength={MAX_DESCRIPTION}
+              placeholder={PLACEHOLDER}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
+          )}
+        </Field>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <button type="submit" className="button button-primary" aria-disabled={busy}>
+            {busy ? "Reading your description..." : "Fill in the form for me"}
+          </button>
+          <p role="alert" className="font-medium text-error">
+            {message}
+          </p>
+        </div>
       </div>
     </form>
   );

@@ -1,71 +1,356 @@
 @import "tailwindcss";
 
+/* Falling light: night at the top, daylight at the bottom, and columns of green that step down like a bill coming down. */
 @theme {
-  --color-page: #f5f7f6;
+  --color-page: #f3f5ec;
   --color-surface: #ffffff;
-  --color-ink: #13211c;
-  --color-muted: #51605a;
-  --color-line: #d5ddd9;
-  --color-control: #7f8e87;
-  --color-accent: #0b6b4f;
-  --color-accent-strong: #085240;
-  --color-accent-soft: #e3f1eb;
-  --color-error: #a92a1e;
-  --color-notice-soft: #fdf3d8;
-}
+  --color-ink: #08160f;
+  --color-muted: #52615a;
+  --color-line: #e1e6da;
+  --color-control: #7c8a81;
+  --color-night: #05130e;
+  --color-dusk: #0b2219;
+  --color-leaf: #08754b;
+  --color-lime: #c9f26b;
+  --color-mint: #e2f5d0;
+  --color-pen: #ff7a5c;
+  --color-error: #b3261e;
 
-body {
-  background: var(--color-page);
-  color: var(--color-ink);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-sheet: 1.75rem;
+  --shadow-card: 0 0 0 1px rgb(8 40 26 / 0.06), 0 1px 2px rgb(8 40 26 / 0.05), 0 22px 44px -30px rgb(8 60 38 / 0.35);
+  --shadow-float: 0 0 0 1px rgb(8 40 26 / 0.08), 0 40px 80px -32px rgb(4 40 24 / 0.55);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 @layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    accent-color: var(--color-leaf);
+    scroll-padding-top: 6.5rem;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  main > section[id] {
+    scroll-margin-top: -4rem;
+  }
+  h1,
+  h2 {
+    font-weight: 600;
+    letter-spacing: -0.042em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+  ::placeholder {
+    color: #5f6e66;
+    opacity: 1;
+  }
   :focus-visible {
-    outline: 3px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 3px solid var(--color-leaf);
+    outline-offset: 3px;
+  }
+  .on-night :focus-visible {
+    outline-color: var(--color-lime);
   }
 }
 
-.control {
-  width: 100%;
-  min-height: 2.75rem;
-  border: 1px solid var(--color-control);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  padding: 0.5rem 0.75rem;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 71.5rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .sheet {
+    border-radius: var(--radius-sheet);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card);
+  }
+  /* A translucent frame around the product, like glass over the light behind it. */
+  .bezel {
+    border-radius: calc(var(--radius-sheet) + 0.5rem);
+    background: rgb(255 255 255 / 0.28);
+    padding: 0.5rem;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.35), var(--shadow-float);
+  }
+  .stub {
+    border-top: 1px dashed color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  /* The columns of light. Each one gets its height from --l, set in LightBars. */
+  .light {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    overflow: hidden;
+    background: linear-gradient(#04100b, #05130e 40%, #0a3d2a);
+  }
+  .light i {
+    flex: 1;
+    background:
+      linear-gradient(90deg, rgb(255 255 255 / 0.09), transparent 45%, rgb(0 20 10 / 0.1)),
+      linear-gradient(to top, #f3f5ec 0%, #e6f7b4 8%, #b5ea62 17%, #3fb56b 29%, #0c7a4f 42%, #0a4c35 60%, #082a1e 84%, #071f16);
+    transform: scaleY(var(--l));
+    transform-origin: bottom;
+    transition: transform 900ms var(--ease-out);
+  }
+  /* Hides the column edges where the light meets the page. */
+  .light::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 7%;
+    background: linear-gradient(to top, var(--color-page), transparent);
+    content: "";
+  }
+  .light-panel::after {
+    display: none;
+  }
+
+  .control {
+    width: 100%;
+    min-height: 3rem;
+    border: 1px solid var(--color-control);
+    border-radius: 0.8rem;
+    background-color: #fafbf6;
+    padding: 0.625rem 0.875rem;
+    font-variant-numeric: tabular-nums;
+    transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .control:hover {
+    border-color: var(--color-ink);
+  }
+  .control:focus-visible {
+    border-color: var(--color-leaf);
+    background-color: #fff;
+    outline: none;
+    box-shadow: inset 0 0 0 1px var(--color-leaf), 0 0 0 4px rgb(8 117 75 / 0.2);
+  }
+  .control[aria-invalid="true"] {
+    border-color: var(--color-error);
+    box-shadow: inset 0 0 0 1px var(--color-error);
+  }
+  select.control {
+    appearance: none;
+    padding-right: 2.5rem;
+    text-overflow: ellipsis;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%237c8a81' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+  }
+  .on-night .control {
+    border-color: #6d8278;
+    background-color: rgb(255 255 255 / 0.06);
+    color: #fff;
+  }
+  .on-night .control:hover {
+    border-color: #b9c8bf;
+  }
+  .on-night .control:focus-visible {
+    border-color: var(--color-lime);
+    box-shadow: 0 0 0 3px rgb(201 242 107 / 0.35);
+  }
+  .on-night .control option {
+    background: var(--color-dusk);
+  }
+
+  .button {
+    display: inline-flex;
+    min-height: 3rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.8rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    padding: 0.625rem 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 0 0 1px rgb(8 40 26 / 0.14), 0 6px 14px -8px rgb(8 60 38 / 0.35);
+    cursor: pointer;
+    transition: transform 160ms var(--ease-out), background-color 150ms ease;
+  }
+  .button:active {
+    transform: scale(0.97);
+  }
+  .button-primary {
+    background: var(--color-night);
+    color: #fff;
+  }
+  .button-lime {
+    background: var(--color-lime);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.5), 0 10px 28px -10px rgb(201 242 107 / 0.55);
+  }
+  .button-glass {
+    background: rgb(255 255 255 / 0.1);
+    color: #fff;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
+  }
+  .button[aria-disabled="true"] {
+    opacity: 0.6;
+    cursor: progress;
+  }
+  .button svg {
+    width: 1rem;
+    transition: transform 200ms var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      background: var(--color-mint);
+    }
+    .button-primary:hover {
+      background: #12382a;
+    }
+    .button-lime:hover {
+      background: #d8f98a;
+    }
+    .button-glass:hover {
+      background: rgb(255 255 255 / 0.18);
+    }
+    .button:hover svg {
+      transform: translateX(3px);
+    }
+  }
+
+  .link {
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .tag {
+    display: inline-block;
+    border-radius: 0.5rem;
+    background: var(--color-mint);
+    color: #07593a;
+    padding: 0.1rem 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* The pen, through an amount that was wrong. */
+  .struck {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+  }
+  .struck::after {
+    position: absolute;
+    inset: 52% -0.08em auto;
+    height: max(2px, 0.075em);
+    border-radius: 1em;
+    background: var(--color-pen);
+    content: "";
+    transform-origin: left;
+  }
+
+  .volume {
+    appearance: none;
+    width: 100%;
+    height: 2.75rem;
+    background:
+      linear-gradient(var(--color-lime), var(--color-lime)) left center / var(--fill) 6px no-repeat,
+      linear-gradient(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.2)) center / 100% 6px no-repeat;
+    cursor: grab;
+  }
+  .volume:active {
+    cursor: grabbing;
+  }
+  .volume::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.625rem;
+    height: 1.625rem;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 0 0 5px rgb(201 242 107 / 0.3), 0 4px 10px rgb(0 0 0 / 0.4);
+    transition: box-shadow 150ms ease;
+  }
+  .volume:active::-webkit-slider-thumb {
+    box-shadow: 0 0 0 9px rgb(201 242 107 / 0.3), 0 4px 10px rgb(0 0 0 / 0.4);
+  }
+  .volume::-moz-range-thumb {
+    width: 1.625rem;
+    height: 1.625rem;
+    border: 0;
+    border-radius: 99px;
+    background: #fff;
+    box-shadow: 0 0 0 5px rgb(201 242 107 / 0.3);
+  }
+
+  /* A bar cut out of a full-width track, so changes animate without moving the layout. */
+  .cut {
+    position: absolute;
+    inset: 0;
+    transition: clip-path 600ms var(--ease-out);
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .struck::after {
+      animation: strike 450ms 250ms var(--ease-out) backwards;
+    }
+    .rise {
+      animation: rise 800ms var(--delay, 0ms) var(--ease-out) backwards;
+    }
+    .light i {
+      animation: grow 1200ms calc(var(--i) * 18ms) var(--ease-out) backwards;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .light i,
+    .cut {
+      transition: none;
+    }
+  }
 }
 
-.control[aria-invalid="true"] {
-  border-color: var(--color-error);
+@keyframes strike {
+  from {
+    transform: scaleX(0);
+  }
 }
-
-.button {
-  min-height: 2.75rem;
-  border: 1px solid var(--color-control);
-  border-radius: 0.5rem;
-  background: var(--color-surface);
-  padding: 0.5rem 1rem;
-  font-weight: 600;
-  cursor: pointer;
+@keyframes rise {
+  from {
+    transform: translateY(1.5rem);
+  }
 }
-
-.button:hover {
-  border-color: var(--color-ink);
-}
-
-.button-primary {
-  border-color: var(--color-accent);
-  background: var(--color-accent);
-  color: #fff;
-}
-
-.button-primary:hover {
-  border-color: var(--color-accent-strong);
-  background: var(--color-accent-strong);
-}
-
-.panel {
-  border: 1px solid var(--color-line);
-  border-radius: 0.75rem;
-  background: var(--color-surface);
+@keyframes grow {
+  from {
+    transform: scaleY(1);
+  }
 }
