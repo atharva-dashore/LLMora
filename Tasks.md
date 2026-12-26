@@ -66,7 +66,9 @@
 - [ ] Atharva: read the three business documents and change anything you disagree with
 - [x] Atharva: approve the Day 4 commit
 - [x] Day 4 hours in BUILD_LOG.md
-- [ ] First deploy, then repeat Lighthouse there and check the card on X
+- [x] First deploy
+- [ ] Atharva: add the environment variables on Vercel and redeploy
+- [ ] Test every feature on the live site, repeat Lighthouse and check the card on X
 
 ### Days 5 and 6
 

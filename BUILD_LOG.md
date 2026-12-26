@@ -1,6 +1,6 @@
 # Build log
 
-## Day 1 — 2026-12-22
+## Day 1 -- 2026-12-22
 **Hours worked:** 3
 **Shipped today:** Project setup with lint, type-check, tests and a CI workflow. Catalog of 27 models from 7 providers with prices from official pages. Quality tiers calculated from published benchmarks. Cost engine with downgrade, routing, caching, batch and the separate Meterline discount. 40 passing tests. Proposed database schema, reviewed but not applied. After a review: small savings are labelled instead of hidden, DeepSeek peak and off-peak rates are shown separately, Gemini caching follows the rules in force on the report date, and the assumed cache hit rate is configurable, disclosed and shown as scenarios.
 **Learned:** Llama no longer has a public per-token price on Groq or Together, so other open-weight models represent that group. OpenAI shuts down GPT-4o and GPT-4.1 on 2027-01-14. Gemini 4 starts charging for cache writes on 2027-01-12.
@@ -14,7 +14,7 @@ Assumptions made on Day 1:
 - DeepSeek sells only two models, so it has no mid-tier entry.
 - Cache lifetimes or minimums that providers don't publish use cautious values, listed in PRICING_SOURCES.md.
 
-## Day 2 — 2026-12-23
+## Day 2 -- 2026-12-23
 **Hours worked:** 3
 **Shipped today:** Workload form with several lines, clear errors and saving in the browser. Results view with headline numbers, a savings chart, a one-sentence reason and up to three model options per workload. AI intake that turns a description into form fields, marks guessed values and falls back to the form. Rate limits, a $3 daily spend cap and PROMPTS.md. A second Meterline comparison for teams that keep their current models. 75 passing tests. The intake was tested with a live model and the hosted database. The form and results were started late on 22 December.
 **Learned:** Once a workload moves to a small model, little is left for Meterline's 20% discount to act on. Some providers listed as zero-retention can still keep text for safety review.
@@ -29,7 +29,7 @@ Assumptions made on Day 2:
 - The daily spend cap is $3, to stay clearly under the $5 limit.
 - A free model is tried first during development. Paid credit is added before the deploy.
 
-## Day 3 — 2026-12-24
+## Day 3 -- 2026-12-24
 **Hours worked:** 3
 **Shipped today:** Saved reports with a public page and a preview image that shows the savings. Sharing works without an email. Lead form with a price-drop signup for small bills and a Meterline call request for large ones. Report email with a delete link. Database tables with a limited account that can't read emails. Rate limits and daily email limits. Routing shares checked against two published papers. 96 passing tests.
 **Learned:** Research supports sending half of chat requests to a small model, but does not measure most of our other tasks.
@@ -43,7 +43,7 @@ Assumptions made on Day 3:
 - Leads are kept for 12 months.
 - Public reports are not listed in search engines.
 
-## Day 4 — 2026-12-25
+## Day 4 -- 2026-12-25
 **Hours worked:** 2
 **Shipped today:** One design for the whole site, based on light that falls as the bill does. Landing page with a working calculator in the hero, real prices, labelled mock quotes and a FAQ. Redesigned form with a running total, results, share page and preview image. Security headers. LANDING_COPY, GTM, UNIT_ECONOMICS, METRICS and Design documents, and the 10,000-reports section. Lighthouse on mobile, on a local server: 100 for performance, accessibility and best practices on the landing, form and share pages.
 **Learned:** A report that saves a customer 90% can remove most of what Meterline would earn from them. The remaining bill is a better sign of a good customer than the saving.
@@ -54,3 +54,10 @@ Assumptions made on Day 4:
 - The brief asks for mocked social proof, so the quotes are invented and labelled that way on the page.
 - The landing page and the form are separate pages, so the landing page can be cached and stay fast.
 - Meterline buys capacity at 70% of list price. All other business assumptions are in UNIT_ECONOMICS.md.
+
+## Day 5 -- 2026-12-26
+**Hours worked:** not logged yet
+**Shipped today:** First deploy on Vercel, checked from outside: pages, preview image, security headers and GitHub checks work, and no secrets are in the browser code. Deploy steps and live URL in the README.
+**Learned:** A deploy can look fine with features missing. The app hides the AI intake and saving when their settings are absent, so only checking the live form page showed they were off.
+**Stuck on:** The environment variables are not set on Vercel yet. Lighthouse on mobile gave the live landing page 83 and the form 85 for performance, measured on a slow laptop, so it needs a second measurement. I also tried a glass style with animations and dropped it, because I preferred the simpler design.
+**Tomorrow:** Set the variables, test every feature live, screenshots, demo video, retro and submission.

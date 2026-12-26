@@ -2,11 +2,11 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (Day 4):** all features and the landing page work. The first deploy comes next.
+> **Status (Day 5):** live on Vercel. The AI intake, saving and email are built, but stay off on the live site until its environment variables are set.
 
-- **Live URL:** not deployed yet
+- **Live URL:** https://llmora-beryl.vercel.app
 - **Demo video:** not recorded yet
-- **Screenshots:** to be added after the deploy
+- **Screenshots:** to be added on Day 6
 
 ## Quick start
 
@@ -40,7 +40,11 @@ npm run docs:generate  # rebuild PRICING_SOURCES.md, MODEL_TIERS.md and the gene
 
 3. Run `npm run db:setup` once. It creates the tables and a limited database account, then updates `.env.local`. `DATABASE_OWNER_URL` stays on your computer and never goes to the server.
 
-Deployment steps will be added with the first deploy.
+### Deploy to Vercel
+1. Import the GitHub repository in Vercel. It detects Next.js, so no build settings are needed.
+2. Run `npm run db:setup` on your computer first, so `DATABASE_URL` is the limited account.
+3. In **Settings > Environment Variables**, add `OPENROUTER_API_KEY`, `DATABASE_URL`, `RATE_LIMIT_SECRET` and `RESEND_API_KEY`. The others are optional. Never add `DATABASE_OWNER_URL`.
+4. Redeploy, because new values only reach a new deployment. Every push to `main` also deploys.
 
 ## Decisions
 
