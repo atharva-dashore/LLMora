@@ -34,7 +34,7 @@
 
 ## In progress
 
-- [ ] Atharva: before the deploy, add $5 of OpenRouter credit and lower the key limit from $50. Leave `AI_MODELS` empty on the server
+- [ ] Atharva: lower the OpenRouter key limit from $50. No credit was added, so the intake runs on the free allowance
 - [x] First deploy (done on Day 5)
 
 ## Pending
@@ -76,7 +76,8 @@
 - [x] Screenshots
 - [x] Fix the invisible text in the description box
 - [x] Animations
-- [ ] Demo video
-- [ ] Atharva: give the Day 5 and Day 6 hours for BUILD_LOG.md
-- [ ] CUSTOMER_CONVERSATIONS.md and RETRO.md (Atharva)
+- [x] Demo video
+- [x] Atharva: give the Day 5 and Day 6 hours for BUILD_LOG.md
+- [x] RETRO.md
+- [ ] CUSTOMER_CONVERSATIONS.md: no conversations were held
 - [ ] Final checks and submission

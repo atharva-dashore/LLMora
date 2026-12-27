@@ -1,6 +1,6 @@
 # Architecture
 
-> Status: Day 4.
+> Status: final, Day 6.
 
 ## System
 

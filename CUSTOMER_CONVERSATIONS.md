@@ -1,10 +1,8 @@
 # Customer conversations
 
-> **Not written yet.** Owned by Atharva. Only real conversations go here.
+**None were completed.** The brief asks for three real conversations, and I did not manage to hold one before the deadline. I have not invented any to fill this file.
 
-Three conversations, 150-300 words each. For each one:
-- Name or initials, role, company stage
-- Approximate monthly LLM spend
-- 3 or more direct quotes
-- The most surprising thing they said
-- What it changed in the product
+This means the product rests on public prices, published research and my own assumptions, not on what customers said. The ones I would test first are:
+- People who pay for LLM APIs know their monthly spend and request volume well enough to fill in the form.
+- They would trust a cheaper model after seeing a public benchmark score.
+- They would share a report with a colleague.

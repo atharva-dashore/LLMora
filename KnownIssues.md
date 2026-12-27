@@ -13,7 +13,7 @@
 - **Tiers rest on one benchmark source.** Models near a threshold could move one tier.
 
 ## AI intake
-- **The OpenRouter account needs credits before deployment.** It has none and runs on a small free allowance. Several calls at once returned error 402. Visitors then see the fallback message.
+- **The OpenRouter account has no credits.** It runs on a small free allowance. Several calls at once returned error 402. Visitors then see the fallback message.
 - **Live testing is small:** 15 descriptions, most run once or twice with the final prompt.
 - **Weekday jobs are counted for 30 days a month**, so "120 each weekday" becomes 3,600. It is marked as guessed.
 - **Agent steps are not multiplied.** "120 tasks, 15 steps each" counts as 120 requests.
@@ -38,7 +38,7 @@
 
 ## Pages
 - **No full script policy (CSP).** Next.js adds small inline scripts, and allowing only those would make every page render on each visit. The site shows no content written by other visitors, so the risk is low.
-- **Mobile performance is close to the limit of 85 on slow computers.** On a laptop on battery, the live landing page scored 83, 84 and 89, and the form 85 and 87.
+- **Mobile performance drops on slow computers.** PageSpeed Insights showed 100 on mobile and desktop on Day 6. On a laptop on battery, the live landing page scored 83, 84 and 89, and the form 85 and 87.
 - The landing page was checked at 1512px and 390px wide, in Chrome and Edge. Safari and Firefox are not checked.
 - **The business documents rest on assumptions.** Meterline is fictional, so its margins and conversion rates are estimates.
 

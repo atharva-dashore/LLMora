@@ -56,15 +56,15 @@ Assumptions made on Day 4:
 - Meterline buys capacity at 70% of list price. All other business assumptions are in UNIT_ECONOMICS.md.
 
 ## Day 5 -- 2026-12-26
-**Hours worked:** not logged yet
+**Hours worked:** 3
 **Shipped today:** First deploy on Vercel, with the live URL, deploy steps and screenshots in the README. Tested the whole flow on the live site: description to form in 4.3 seconds, results, public report, preview image, report email and delete link. No secrets are in the browser code.
 **Learned:** A deploy can look fine with features missing. The app hides the AI intake and saving when their settings are absent, so only checking the live form page showed they were off.
 **Stuck on:** The first deploy had no environment variables, so three features were off until they were added. Lighthouse on mobile varies with the computer: on a laptop on battery, the live landing page scored 83, 84 and 89 for performance and the form 85 and 87. Accessibility and best practices were 100. I also tried a glass style with animations and dropped it, because I preferred the simpler design.
 **Tomorrow:** Demo video, customer conversations, retro, final checks and submission.
 
 ## Day 6 -- 2026-12-27
-**Hours worked:** not logged yet
-**Shipped today:** Fixed the description box, where typed text was white on white. Animations for the opening, results, charts, switches, questions and cards.
+**Hours worked:** 2
+**Shipped today:** Fixed the description box, where typed text was white on white. Animations for the opening, results, charts, switches, questions and cards. Demo video, retro and final document checks. PageSpeed Insights showed 100 on mobile and desktop.
 **Learned:** Automated tests can type into a field and pass even when a person cannot read what they typed. I found this by using the site.
-**Stuck on:** The description box is a white card inside a dark section, and a style for dark sections made its text white.
+**Stuck on:** The description box is a white card inside a dark section, and a style for dark sections made its text white. I did not manage to hold any of the three customer conversations.
 **Tomorrow:** Nothing planned. Submission is today.

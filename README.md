@@ -2,10 +2,10 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (Day 5):** live on Vercel with every feature on. The demo video comes next.
+> **Status:** live on Vercel with every feature on.
 
 - **Live URL:** https://llmora-beryl.vercel.app
-- **Demo video:** not recorded yet
+- **Demo video:** https://llmora-beryl.vercel.app/demo.webm (48 seconds, captions, no sound)
 
 ![Landing page with a working calculator](docs/screenshots/landing.png)
 
