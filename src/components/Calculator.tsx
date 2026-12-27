@@ -90,7 +90,8 @@ export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storage
 
   return (
     <>
-      <section className="on-night relative isolate text-white">
+      {/* Not "on-night": the only field here sits on a white card, so it needs dark text. */}
+      <section className="relative isolate text-white">
         <div className="absolute inset-0 -z-10"><LightBars kept={0.5} /></div>
         <div className="wrap rise pt-32 pb-24 text-center sm:pt-36 lg:pb-32">
           <h1 className="text-5xl sm:text-7xl">Check your LLM bill</h1>
@@ -159,6 +160,7 @@ export function Calculator({ intakeOn, storageOn }: { intakeOn: boolean; storage
           report={calculated.report}
           heading="Your corrected bill"
           key={reportNumber}
+          fresh
           outdated={calculated.from !== draft}
           headingRef={resultsHeading}
           onTalk={storageOn ? talkToMeterline : undefined}

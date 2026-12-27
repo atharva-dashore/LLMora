@@ -319,6 +319,21 @@
   summary {
     cursor: pointer;
   }
+  @media (prefers-reduced-motion: no-preference) {
+    details {
+      interpolate-size: allow-keywords;
+    }
+    details::details-content {
+      height: 0;
+      overflow: clip;
+      opacity: 0;
+      transition: height 260ms var(--ease-out), opacity 200ms ease, content-visibility 260ms allow-discrete;
+    }
+    details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
 
   @media (prefers-reduced-motion: no-preference) {
     .struck::after {
@@ -329,6 +344,40 @@
     }
     .light i {
       animation: grow 1200ms calc(var(--i) * 18ms) var(--ease-out) backwards;
+    }
+    .appear {
+      animation: appear 600ms var(--delay, 0ms) var(--ease-out) backwards;
+    }
+    /* A bar drawn from left to right, one row after another. */
+    .draw {
+      animation: draw 800ms calc(150ms + var(--i, 0) * 70ms) var(--ease-out) backwards;
+    }
+    .stand {
+      transform-origin: bottom;
+      animation: stand 600ms calc(200ms + var(--i, 0) * 25ms) var(--ease-out) backwards;
+    }
+
+    /* Seen holds these until they are on screen. */
+    .appear[data-wait],
+    [data-wait] .appear {
+      animation: none;
+      opacity: 0;
+    }
+    [data-wait] .draw {
+      animation: none;
+      clip-path: inset(0 100% 0 0);
+    }
+    [data-wait] .stand {
+      animation: none;
+      transform: scaleY(0.05);
+    }
+    [data-wait] .light i {
+      animation: none;
+      transform: none;
+    }
+    [data-wait] .struck::after {
+      animation: none;
+      transform: scaleX(0);
     }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -347,6 +396,22 @@
 @keyframes rise {
   from {
     transform: translateY(1.5rem);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes stand {
+  from {
+    transform: scaleY(0.05);
   }
 }
 @keyframes grow {

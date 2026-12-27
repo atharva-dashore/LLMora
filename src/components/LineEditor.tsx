@@ -80,7 +80,7 @@ export function LineEditor({ line, position, errors = {}, onChange, onRemove }: 
   const advancedError = Boolean(errors.cacheHitRate || errors.easyShare);
 
   return (
-    <fieldset className="sheet min-w-0 p-5 sm:p-8">
+    <fieldset className="sheet appear min-w-0 p-5 sm:p-8">
       <legend className="sr-only">Workload {position}</legend>
       <div className="mb-5 flex min-h-12 items-center justify-between gap-4">
         <h3 className="text-2xl">{line.label.trim() || `Workload ${position}`}</h3>

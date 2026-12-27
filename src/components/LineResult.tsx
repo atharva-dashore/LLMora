@@ -2,6 +2,7 @@ import { TIER_NAMES } from "@/engine/explain";
 import type { LineReport } from "@/engine/types";
 import { formatUsd } from "@/lib/format";
 import { ScenarioTable } from "./ScenarioTable";
+import { Seen } from "./Seen";
 
 function recommendation({ action, currentModel, recommendedModel, levers }: LineReport): string {
   if (action === "switch") return `Switch to ${recommendedModel.name}`;
@@ -17,7 +18,8 @@ function LowImpact() {
 export function LineResult({ report, position }: { report: LineReport; position: number }) {
   const { line, currentModel, options, assumptions, scenarios, routingIdea } = report;
   return (
-    <article className="sheet min-w-0 p-5 sm:p-8">
+    <article className="sheet appear min-w-0 p-5 sm:p-8">
+      <Seen />
       <h4 className="text-2xl">{line.label || `Workload ${position}`}</h4>
       <dl className="mt-5 grid gap-x-6 gap-y-4 rounded-2xl bg-page p-5 sm:grid-cols-3">
         <div>

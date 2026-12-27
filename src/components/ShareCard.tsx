@@ -2,6 +2,7 @@ import type { WorkloadReport } from "@/engine/types";
 import { formatUsd } from "@/lib/format";
 import { keptShare } from "@/lib/light";
 import { LightBars } from "./LightBars";
+import { Seen } from "./Seen";
 
 /** What a shared report looks like. The real preview image has the same content. */
 export function ShareCard({ report }: { report: WorkloadReport }) {
@@ -9,6 +10,7 @@ export function ShareCard({ report }: { report: WorkloadReport }) {
   const low = band === "low";
   return (
     <div className="@container">
+      <Seen />
       <div className="relative isolate flex aspect-[4/3] flex-col overflow-hidden rounded-[1.25rem] p-6 text-white tabular-nums @lg:aspect-[1200/630] sm:p-8">
         <div className="absolute inset-0 -z-10">
           <LightBars kept={keptShare(currentMonthly, optimisedMonthly)} count={16} panel />

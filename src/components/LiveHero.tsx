@@ -88,13 +88,18 @@ export function LiveHero({ asOf, children }: { asOf: string; children: ReactNode
       {children}
 
       <div className="wrap rise mt-12 pb-8" style={{ "--delay": "140ms" } as CSSProperties}>
-        <div role="group" aria-label="Example workloads" className="mx-auto mb-5 grid w-full max-w-xl grid-cols-2 gap-1 rounded-[1.1rem] bg-night/65 p-1 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] backdrop-blur-md sm:grid-cols-4">
+        <div role="group" aria-label="Example workloads" className="mx-auto relative mb-5 grid w-full max-w-xl grid-cols-2 rounded-[1.1rem] bg-night/65 p-1 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] backdrop-blur-md sm:grid-cols-4">
+          <span
+            aria-hidden="true"
+            className="absolute top-1 left-1 h-11 w-[calc((100%-0.5rem)/2)] translate-x-(--col2) translate-y-(--row2) rounded-[0.85rem] bg-white transition-[translate] duration-250 ease-out motion-reduce:transition-none sm:w-[calc((100%-0.5rem)/4)] sm:translate-x-(--col4) sm:translate-y-0"
+            style={{ "--col2": `${(example % 2) * 100}%`, "--row2": `${Math.floor(example / 2) * 100}%`, "--col4": `${example * 100}%` } as CSSProperties}
+          />
           {EXAMPLES.map(({ name, setup: next }, index) => (
             <button
               key={name}
               type="button"
               aria-pressed={index === example}
-              className="min-h-11 cursor-pointer rounded-[0.85rem] text-[0.95rem] font-medium text-[#e4eee8] transition-[background-color,color,transform] duration-150 hover:bg-white/10 active:scale-[0.97] aria-pressed:bg-white aria-pressed:text-ink"
+              className="relative min-h-11 cursor-pointer rounded-[0.85rem] text-[0.95rem] font-medium text-[#e4eee8] transition-[color,transform] duration-200 active:scale-[0.97] aria-pressed:text-ink"
               onClick={() => {
                 setExample(index);
                 setSetup(next);

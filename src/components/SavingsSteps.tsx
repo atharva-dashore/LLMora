@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { LeverId, WorkloadReport } from "@/engine/types";
 import { formatUsd } from "@/lib/format";
 
@@ -27,9 +28,9 @@ export function SavingsSteps({ report }: { report: Pick<WorkloadReport, "levers"
         <li className="grid grid-cols-[1fr_auto] items-center gap-x-8 gap-y-3 pb-5 @3xl:grid-cols-[15rem_1fr_7rem]">
           <span className="font-semibold">Today</span>
           <span className="justify-self-end font-semibold tabular-nums @3xl:order-last">{formatUsd(currentMonthly)}</span>
-          <span className="col-span-2 @3xl:col-span-1"><Bar kept="100%" /></span>
+          <span className="col-span-2 @3xl:col-span-1"><Bar kept="100%" order={0} /></span>
         </li>
-        {rows.map(({ name, why, saving, left }) => {
+        {rows.map(({ name, why, saving, left }, index) => {
           const saves = saving > 0.005;
           return (
             <li key={name} className="grid grid-cols-[1fr_auto] items-center gap-x-8 gap-y-3 border-t border-line py-5 @3xl:grid-cols-[15rem_1fr_7rem]">
@@ -41,7 +42,7 @@ export function SavingsSteps({ report }: { report: Pick<WorkloadReport, "levers"
                 {saves ? `−${formatUsd(saving)}` : "No change"}
               </span>
               <span className="col-span-2 @3xl:col-span-1">
-                <Bar kept={width(left)} removed={saves ? width(saving) : undefined} />
+                <Bar kept={width(left)} removed={saves ? width(saving) : undefined} order={index + 1} />
               </span>
             </li>
           );
@@ -54,11 +55,13 @@ export function SavingsSteps({ report }: { report: Pick<WorkloadReport, "levers"
   );
 }
 
-function Bar({ kept, removed }: { kept: string; removed?: string }) {
+function Bar({ kept, removed, order }: { kept: string; removed?: string; order: number }) {
   return (
-    <span aria-hidden="true" className="flex h-7 gap-0.5 overflow-hidden rounded-lg bg-[#edf0e6]">
-      <span className="min-w-1.5 rounded-r-sm bg-ink" style={{ width: kept }} />
-      {removed && <span className="min-w-1.5 rounded-r-lg rounded-l-sm bg-linear-to-r from-[#1d9a5f] to-[#a5e05c]" style={{ width: removed }} />}
+    <span aria-hidden="true" className="block overflow-hidden rounded-lg bg-[#edf0e6]">
+      <span className="draw flex h-7 gap-0.5" style={{ "--i": order } as CSSProperties}>
+        <span className="min-w-1.5 rounded-r-sm bg-ink" style={{ width: kept }} />
+        {removed && <span className="min-w-1.5 rounded-r-lg rounded-l-sm bg-linear-to-r from-[#1d9a5f] to-[#a5e05c]" style={{ width: removed }} />}
+      </span>
     </span>
   );
 }

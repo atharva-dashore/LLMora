@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { LightBars } from "@/components/LightBars";
@@ -13,6 +14,7 @@ import type { LineReport } from "@/engine/types";
 import { formatDate, formatUsd } from "@/lib/format";
 import { LINKS } from "@/lib/links";
 import { EXAMPLE_DRAFT, parseDraft } from "@/workload/draft";
+import { Seen } from "@/components/Seen";
 
 /** Rebuilt daily, because some prices change on announced dates. */
 export const revalidate = 86400;
@@ -67,16 +69,16 @@ export default function LandingPage() {
       <SiteHeader />
       <main id="main">
         <LiveHero asOf={asOf}>
-          <div className="wrap rise pt-32 text-center sm:pt-36">
-            <h1 className="mx-auto max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[5.5rem]">Find out what your LLM bill should be</h1>
-            <p className="mx-auto mt-6 max-w-xl text-lg text-[#dcebe2] sm:text-xl">
+          <div className="wrap pt-32 text-center sm:pt-36">
+            <h1 className="rise mx-auto max-w-4xl text-[2.9rem] sm:text-7xl lg:text-[5.5rem]">Find out what your LLM bill should be</h1>
+            <p className="appear mx-auto mt-6 max-w-xl text-lg text-[#dcebe2] sm:text-xl" style={{ "--delay": "70ms" } as CSSProperties}>
               See what you pay today, the cheaper setup that still meets your quality needs, and the reason for every change.
             </p>
-            <div className="mt-8 flex flex-wrap justify-center gap-3">
+            <div className="appear mt-8 flex flex-wrap justify-center gap-3" style={{ "--delay": "130ms" } as CSSProperties}>
               <Link href="/check" className="button min-h-13 px-6 text-lg">Check my bill <Arrow /></Link>
               <a href="#how" className="button button-glass min-h-13 px-6 text-lg">See an example</a>
             </div>
-            <p className="mt-4 text-[#dcebe2]">Free. No login, no email.</p>
+            <p className="appear mt-4 text-[#dcebe2]" style={{ "--delay": "180ms" } as CSSProperties}>Free. No login, no email.</p>
           </div>
         </LiveHero>
 
@@ -91,7 +93,8 @@ export default function LandingPage() {
             {bot && <ModelCard line={bot} />}
             <CachingCard />
             {tagging && <BatchCard requests={tagging.line.requestsPerMonth} />}
-            <article className="sheet p-6 sm:p-9 lg:col-span-7">
+            <article className="sheet appear p-6 sm:p-9 lg:col-span-7">
+              <Seen />
               <h3 className="text-2xl sm:text-3xl">Every step counted once</h3>
               <p className="mt-3 mb-8 max-w-prose text-muted">Each step only counts what the last one left, so no dollar is saved twice.</p>
               <SavingsSteps report={report} />
@@ -107,7 +110,8 @@ export default function LandingPage() {
               <a className="link text-ink" href={LINKS.tierRules}>how we judge quality</a>.
             </p>
           </div>
-          <div className="sheet mt-14 p-5 sm:p-9">
+          <div className="sheet appear mt-14 p-5 sm:p-9">
+            <Seen />
             <table className="w-full text-left">
               <thead className="text-sm text-muted">
                 <tr>
@@ -118,14 +122,14 @@ export default function LandingPage() {
                 </tr>
               </thead>
               <tbody className="tabular-nums">
-                {listed.map((model) => (
+                {listed.map((model, index) => (
                   <tr key={model.id} className="border-t border-line">
                     <th scope="row" className="py-3 font-semibold">
                       {model.name}
                       <span className="block text-sm font-normal text-muted">{PROVIDERS[model.provider].name}</span>
                     </th>
                     <td className="hidden w-2/5 md:table-cell">
-                      <span aria-hidden="true" className="block h-5 min-w-1.5 rounded-md bg-linear-to-r from-[#1d9a5f] to-[#a5e05c]" style={{ width: `${(model.prices.output / highest) * 100}%` }} />
+                      <span aria-hidden="true" className="draw block h-5 min-w-1.5 rounded-md bg-linear-to-r from-[#1d9a5f] to-[#a5e05c]" style={{ width: `${(model.prices.output / highest) * 100}%`, "--i": index } as CSSProperties} />
                     </td>
                     <td className="py-3 pl-3 text-right font-mono text-[0.95rem]">{price.format(model.prices.input)}</td>
                     <td className="py-3 pl-3 text-right font-mono text-[0.95rem]">{price.format(model.prices.output)}</td>
@@ -138,7 +142,8 @@ export default function LandingPage() {
         </section>
 
         <section className="wrap pt-28 lg:pt-36">
-          <div className="on-night grid items-center gap-10 rounded-[2.25rem] bg-night p-6 text-white sm:p-12 lg:grid-cols-[2fr_3fr] lg:gap-14">
+          <div className="on-night appear grid items-center gap-10 rounded-[2.25rem] bg-night p-6 text-white sm:p-12 lg:grid-cols-[2fr_3fr] lg:gap-14">
+            <Seen />
             <div>
               <h2 className="text-4xl sm:text-5xl">A report your team can check</h2>
               <p className="mt-5 text-lg text-[#b9c9c0]">
@@ -154,7 +159,8 @@ export default function LandingPage() {
             <h2 id="quotes" className="text-4xl sm:text-6xl">What users might say</h2>
             <p className="mt-5 text-lg text-muted">These are mock quotes written for this assignment, not real customers.</p>
           </div>
-          <div className="sheet mt-12 grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+          <div className="sheet appear mt-12 grid divide-y divide-line md:grid-cols-2 md:divide-x md:divide-y-0">
+            <Seen />
             {QUOTES.map(({ text, who }) => (
               <figure key={who} className="flex flex-col p-7 sm:p-10">
                 <blockquote className="mb-8 text-2xl leading-snug font-medium tracking-tight text-pretty">“{text}”</blockquote>
@@ -185,6 +191,7 @@ export default function LandingPage() {
 
         <section className="on-night bg-page">
           <div className="relative isolate overflow-hidden rounded-t-[2.25rem] text-white">
+            <Seen />
             <div className="absolute inset-0 -z-10 rotate-180">
               <LightBars kept={0} />
             </div>
@@ -203,7 +210,8 @@ export default function LandingPage() {
 /** Real options from the engine, for the support bot in the example. */
 function ModelCard({ line }: { line: LineReport }) {
   return (
-    <article className="sheet grid overflow-hidden p-1.5 lg:col-span-7 lg:grid-rows-[1fr_auto]">
+    <article className="sheet appear grid overflow-hidden p-1.5 lg:col-span-7 lg:grid-rows-[1fr_auto]">
+      <Seen />
       <div className="relative isolate grid place-items-center overflow-hidden rounded-[1.4rem] px-4 py-10 sm:px-12">
         <div className="absolute inset-0 -z-10"><LightBars kept={0.1} count={14} panel /></div>
         <ul className="w-full max-w-md rounded-2xl bg-surface p-2 tabular-nums shadow-float">
@@ -236,10 +244,11 @@ function ModelCard({ line }: { line: LineReport }) {
 /** Each row is one request: the same start every time, then something new. */
 function CachingCard() {
   return (
-    <article className="sheet grid overflow-hidden p-1.5 lg:col-span-5 lg:grid-rows-[1fr_auto]">
+    <article className="sheet appear grid overflow-hidden p-1.5 lg:col-span-5 lg:grid-rows-[1fr_auto]">
+      <Seen />
       <div aria-hidden="true" className="flex min-h-72 flex-col justify-center gap-2.5 rounded-[1.4rem] bg-linear-to-br from-[#eaf8d6] to-[#c2ea9d] p-6 sm:p-9">
         {[34, 22, 38, 16, 29, 24].map((unique, index) => (
-          <div key={index} className="flex h-8 gap-1.5">
+          <div key={index} className="draw flex h-8 gap-1.5" style={{ "--i": index } as CSSProperties}>
             <span className={`flex w-3/5 items-center rounded-lg px-3 font-mono text-xs ${index === 0 ? "bg-night text-white" : "bg-surface/75 text-leaf shadow-card"}`}>
               {index === 0 ? "full price" : "cached"}
             </span>
@@ -257,7 +266,8 @@ function CachingCard() {
 
 function BatchCard({ requests }: { requests: number }) {
   return (
-    <article className="sheet grid overflow-hidden p-1.5 lg:col-span-5 lg:grid-rows-[1fr_auto]">
+    <article className="sheet appear grid overflow-hidden p-1.5 lg:col-span-5 lg:grid-rows-[1fr_auto]">
+      <Seen />
       <div className="relative isolate min-h-72 overflow-hidden rounded-[1.4rem] bg-night p-6 text-white sm:p-9">
         <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(90%_80%_at_50%_115%,#c9f26b_0%,#2a9a5b_34%,transparent_72%)]" />
         <div className="flex h-full flex-col">
@@ -265,7 +275,7 @@ function BatchCard({ requests }: { requests: number }) {
           <p className="mt-1 text-[#c4d3ca]">tickets a month, tagged overnight</p>
           <div aria-hidden="true" className="mt-auto flex h-28 items-end gap-1 pt-7">
             {Array.from({ length: 24 }, (_, hour) => (
-              <span key={hour} className={`flex-1 rounded-sm ${hour < 7 ? "h-full bg-lime" : "h-2 bg-white/25"}`} />
+              <span key={hour} style={{ "--i": hour } as CSSProperties} className={`stand flex-1 rounded-sm ${hour < 7 ? "h-full bg-lime" : "h-2 bg-white/25"}`} />
             ))}
           </div>
           <p aria-hidden="true" className="mt-2 flex justify-between font-mono text-xs text-[#dcebe2]"><span>00:00</span><span>24:00</span></p>

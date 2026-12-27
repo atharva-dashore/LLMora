@@ -9,6 +9,8 @@ import { LightBars } from "./LightBars";
 import { LineResult } from "./LineResult";
 import { SavingsSteps } from "./SavingsSteps";
 import { ScenarioTable } from "./ScenarioTable";
+import { Amount } from "./Amount";
+import { Seen } from "./Seen";
 
 function Verdict({ report, onTalk }: { report: WorkloadReport; onTalk?: () => void }) {
   const { band, monthlySaving, committedCapacitySaving, committedCapacityIfUnchanged, currentMonthly, optimisedMonthly } = report;
@@ -30,9 +32,10 @@ function Verdict({ report, onTalk }: { report: WorkloadReport; onTalk?: () => vo
   const prominent = band === "high";
   return (
     <section
-      className={prominent ? "rounded-sheet bg-lime p-6 sm:p-9" : "sheet p-6 sm:p-9"}
+      className={prominent ? "appear rounded-sheet bg-lime p-6 sm:p-9" : "sheet appear p-6 sm:p-9"}
       aria-labelledby="meterline-heading"
     >
+      <Seen />
       <h3 id="meterline-heading" className="text-2xl sm:text-3xl">
         {prominent ? "Save more with Meterline" : "What Meterline could add"}
       </h3>
@@ -64,7 +67,7 @@ function Verdict({ report, onTalk }: { report: WorkloadReport; onTalk?: () => vo
 }
 
 /** The part people screenshot. The light appears only when there is something worth saving. */
-function Headline({ report }: { report: WorkloadReport }) {
+function Headline({ report, fresh }: { report: WorkloadReport; fresh: boolean }) {
   const { band, currentMonthly, optimisedMonthly, annualSaving } = report;
   const worthIt = band !== "low";
   return (
@@ -76,7 +79,9 @@ function Headline({ report }: { report: WorkloadReport }) {
         <div className={`w-full ${worthIt ? "pb-24 sm:pb-0" : ""}`}>
           <dt className="text-lg font-medium">Possible spend</dt>
           <dd className="flex flex-wrap items-baseline gap-x-3">
-            <span className="text-7xl leading-none font-semibold tracking-[-0.055em] sm:text-9xl">{formatUsd(optimisedMonthly)}</span>
+            <span className="text-7xl leading-none font-semibold tracking-[-0.055em] sm:text-9xl">
+              <Amount value={optimisedMonthly} countFrom={fresh ? currentMonthly : undefined} />
+            </span>
             <span className="text-xl font-medium">a month</span>
           </dd>
         </div>
@@ -101,6 +106,8 @@ interface ResultsProps {
   pricesCheckedOn?: string;
   outdated?: boolean;
   headingRef?: Ref<HTMLHeadingElement>;
+  /** Just calculated, so the amount counts down from today's bill. */
+  fresh?: boolean;
   /** Called by "Talk to Meterline". The button is hidden without it. */
   onTalk?: () => void;
   /** Shown after the results, such as the save form. */
@@ -112,6 +119,7 @@ export function Results({
   heading,
   pricesCheckedOn = PRICES_CHECKED_ON,
   outdated = false,
+  fresh = false,
   headingRef,
   onTalk,
   children,
@@ -125,9 +133,10 @@ export function Results({
         {outdated && "You changed the form. Select Calculate savings to update these results."}
       </p>
 
-      <Headline report={report} />
+      <Headline report={report} fresh={fresh} />
       <Verdict report={report} onTalk={onTalk} />
-      <section className="sheet p-6 sm:p-9" aria-labelledby="levers-heading">
+      <section className="sheet appear p-6 sm:p-9" aria-labelledby="levers-heading">
+        <Seen />
         <div>
           <h3 id="levers-heading" className="text-2xl sm:text-3xl">Where the savings come from</h3>
           <p className="mt-2 mb-7 max-w-prose text-muted">
@@ -145,7 +154,8 @@ export function Results({
       </div>
 
       {report.lines.length > 1 && report.scenarios.length > 0 && (
-        <section className="sheet p-6 sm:p-9" aria-labelledby="scenarios-heading">
+        <section className="sheet appear p-6 sm:p-9" aria-labelledby="scenarios-heading">
+          <Seen />
           <h3 id="scenarios-heading" className="text-2xl sm:text-3xl">What could change the total</h3>
           <ScenarioTable scenarios={report.scenarios} />
         </section>
