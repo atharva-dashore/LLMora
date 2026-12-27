@@ -28,7 +28,7 @@
 - **Email reaches only the Resend account owner until a domain is verified.** Everyone else's lead is saved, and the page says no email was sent.
 - **A public report can't be deleted by the person who made it.** It holds no personal data. The owner can delete it in the Neon console.
 - **Someone whose email was not sent has no delete link.** The owner deletes those by hand.
-- **Reports and leads were tested on a local server only**, with Resend's test address. How X shows the card can only be checked after the deploy.
+- **The report email was tested on the live site with Resend's test address only.** How X shows the card has not been checked.
 - People sharing one IP address share the hourly limits.
 - Some lines have fewer than three model options, because fewer than three meet the quality need for less. The page says so.
 - Routing rarely wins today, because small models are now so cheap that switching everything usually saves more. Its bar in the chart will often be zero.
@@ -38,7 +38,7 @@
 
 ## Pages
 - **No full script policy (CSP).** Next.js adds small inline scripts, and allowing only those would make every page render on each visit. The site shows no content written by other visitors, so the risk is low.
-- **Lighthouse ran on a local server only.** It must be repeated on the deployed site.
+- **Mobile performance is close to the limit of 85 on slow computers.** On a laptop on battery, the live landing page scored 83, 84 and 89, and the form 85 and 87.
 - The landing page was checked at 1512px and 390px wide, in Chrome and Edge. Safari and Firefox are not checked.
 - **The business documents rest on assumptions.** Meterline is fictional, so its margins and conversion rates are estimates.
 

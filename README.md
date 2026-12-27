@@ -2,11 +2,20 @@
 
 LLMora is a free LLM cost optimizer. An engineer or founder describes their LLM workload and sees what they spend today, which cheaper setup would meet their quality needs, and why. It is built for Meterline, a fictional company that sells discounted LLM capacity.
 
-> **Status (Day 5):** live on Vercel. The AI intake, saving and email are built, but stay off on the live site until its environment variables are set.
+> **Status (Day 5):** live on Vercel with every feature on. The demo video comes next.
 
 - **Live URL:** https://llmora-beryl.vercel.app
 - **Demo video:** not recorded yet
-- **Screenshots:** to be added on Day 6
+
+![Landing page with a working calculator](docs/screenshots/landing.png)
+
+![The result: a bill of $800 a month could be $18.31](docs/screenshots/results.png)
+
+![Where the savings come from, step by step](docs/screenshots/savings.png)
+
+![A public report that anyone can open](docs/screenshots/shared-report.png)
+
+![The workload form with a running total](docs/screenshots/form.png)
 
 ## Quick start
 

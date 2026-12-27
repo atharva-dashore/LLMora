@@ -40,7 +40,13 @@ Figtree for text and headings, set tight at large sizes. Geist Mono for prices i
 - `ShareCard`: the same content as the preview image
 
 ## Motion
-The light settles when a page opens, then moves only when a number changes. Amounts count and bars slide to new values. Buttons shrink slightly when pressed. Nothing fades in on scroll. With reduced motion turned on, the light, bars and amounts change at once.
+Every animation shows something happening, and plays once.
+- **Opening:** the columns fall, and the text follows in short steps.
+- **Results:** the amount counts down from today's bill to the possible one.
+- **Charts:** bars draw from left to right, in the order the savings are applied.
+- **Scrolling:** cards rise as they come into view. `Seen` holds them until then. Without JavaScript they are simply there.
+- **Switches:** the marker slides to the choice. Buttons shrink slightly when pressed. Questions open smoothly.
+- With reduced motion turned on, everything changes at once.
 
 ## Checks
 - Controls are at least 44px tall, with visible keyboard focus and a skip link

@@ -20,7 +20,7 @@
 | `src/reports/` | Saves and loads public reports |
 | `src/leads/` | Lead form rules, storage, delete links and email |
 | `src/server/` | Database connection, rate limits and request helpers used by every endpoint |
-| `src/components/` | The landing page calculator, form, results, share card, save panel, header and footer |
+| `src/components/` | The landing page calculator, form, results, share card, save panel, header and footer. `Seen` starts animations when they scroll into view |
 | `src/lib/` | Small shared helpers, such as money formatting and the height of the light columns |
 | `src/app/` | The landing page, the form page `/check`, shared styles, the share page `/r/[id]`, the delete page `/forget/[token]` and the endpoints in `api/` |
 | `scripts/` | Generates docs, and creates the tables and the limited database account |

@@ -35,7 +35,7 @@
 ## In progress
 
 - [ ] Atharva: before the deploy, add $5 of OpenRouter credit and lower the key limit from $50. Leave `AI_MODELS` empty on the server
-- [ ] First deploy: postponed from Day 1 by Atharva (needs Vercel)
+- [x] First deploy (done on Day 5)
 
 ## Pending
 
@@ -67,11 +67,16 @@
 - [x] Atharva: approve the Day 4 commit
 - [x] Day 4 hours in BUILD_LOG.md
 - [x] First deploy
-- [ ] Atharva: add the environment variables on Vercel and redeploy
-- [ ] Test every feature on the live site, repeat Lighthouse and check the card on X
+- [x] Atharva: add the environment variables on Vercel and redeploy
+- [x] Test every feature on the live site and repeat Lighthouse
+- [ ] Check how X shows the card
 
 ### Days 5 and 6
 
-- [ ] Screenshots and demo video
+- [x] Screenshots
+- [x] Fix the invisible text in the description box
+- [x] Animations
+- [ ] Demo video
+- [ ] Atharva: give the Day 5 and Day 6 hours for BUILD_LOG.md
 - [ ] CUSTOMER_CONVERSATIONS.md and RETRO.md (Atharva)
 - [ ] Final checks and submission
